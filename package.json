@@ -1,0 +1,67 @@
+{
+  "name": "dsh-plugin-immersive-ui",
+  "version": "0.1.0",
+  "description": "Immersive conversation and sidebar backgrounds for DeepSeek Harness: use a local image or video, or a media link, with adjustable blur and scrim.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ui",
+    "background",
+    "wallpaper",
+    "video"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leyen-me/dsh-plugin-immersive-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leyen-me/dsh-plugin-immersive-ui/issues"
+  },
+  "homepage": "https://github.com/leyen-me/dsh-plugin-immersive-ui#readme",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "README.zh.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check client.js && node --test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=20.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Immersive UI",
+    "description": "Adds a sidebar entry that opens background settings: upload a local image or video, paste a media link, and choose whether the immersive backdrop covers the conversation panel, the left sidebar, or both."
+  }
+}
