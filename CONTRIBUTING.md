@@ -28,6 +28,8 @@ npm run pack:check
 
 The Client module keeps a small optimistic store shared by the panel and the frame-wide wallpaper layer. Upload progress lives in the same store, so it survives the panel being closed and reopened. The panel preview is a decorative miniature of the DSH window: it must not use the `data-immersive-ui-*`, `data-slot` or other host hooks, and it paints a single media layer behind the union of the covered columns. Host state remains authoritative: successful writes replace the local state, and failed writes surface a retryable status. `coverage.conversation` and `coverage.leftSidebar` are persisted alongside the media source and appearance settings.
 
+The Client module injects DSH's `theme` service. The **Appearance** card above **Coverage** reads the persisted preference through the standard `useTheme` slot prop and calls `ctx.theme.setTheme()` with `light`, `dark`, or `system`. Do not add a plugin-owned theme preference or a second global stylesheet override: the host theme service persists the choice, updates DSH Settings, and resolves `system` from the operating system.
+
 ## Guidelines
 
 - Keep the plugin dependency-free unless there is a strong reason. Host code must use Node built-ins only for the current feature set.

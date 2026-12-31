@@ -41,6 +41,12 @@ window.__ModuleLoader__.load({
       title: '沉浸背景',
       subtitle: '让一张图片或一段视频，安静地衬在对话与侧边栏之后。',
       backToChat: '返回对话',
+      themeLabel: '外观',
+      themeLight: '浅色',
+      themeDark: '深色',
+      themeAuto: '自动',
+      themeAutoHint: '跟随系统当前的浅色或深色外观',
+      themeHint: '与 DSH 设置中的外观保持同步。',
       loading: '正在读取背景设置…',
       loadError: '无法读取背景设置',
       loadErrorHint: '请确认 DSH 仍在运行，然后重试。',
@@ -129,6 +135,12 @@ window.__ModuleLoader__.load({
       title: 'Immersive background',
       subtitle: 'Let an image or video sit quietly behind your conversation and sidebar.',
       backToChat: 'Back to chat',
+      themeLabel: 'Appearance',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      themeAuto: 'Auto',
+      themeAutoHint: 'Follow the system light or dark appearance',
+      themeHint: 'Stays in sync with Appearance in DSH Settings.',
       loading: 'Loading background settings…',
       loadError: 'Could not load background settings',
       loadErrorHint: 'Check that DSH is still running, then try again.',
@@ -268,6 +280,9 @@ window.__ModuleLoader__.load({
       .imu-title{margin:0;font-size:18px;line-height:28px;font-weight:500;}
       .imu-subtitle{margin:2px 0 0;color:var(--dsw-alias-label-secondary);}
       .imu-head-side{display:flex;align-items:center;gap:14px;}
+      .imu-theme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+      .imu-theme-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:64px;padding:10px 6px;border:0.5px solid transparent;border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;line-height:18px;white-space:nowrap;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease;}
+      .imu-theme-btn[aria-pressed='true']{border-color:var(--dsw-alias-appearance-selected-border);background:var(--dsw-alias-appearance-selected-fill);color:var(--dsw-alias-label-primary);font-weight:500;}
       .imu-status{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;white-space:nowrap;}
       .imu-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-success-primary);}
       .imu-status[data-state='saving']::before{background:var(--dsw-alias-state-warn-primary);animation:imu-pulse 1s ease-in-out infinite;}
@@ -398,11 +413,12 @@ window.__ModuleLoader__.load({
         .imu-btn--danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent);}
         .imu-drop:hover{border-color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);}
         .imu-tab[aria-selected='false']:hover{color:var(--dsw-alias-label-primary);}
+        .imu-theme-btn:hover:not([aria-pressed='true']){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);}
         .imu-tile:not([data-locked]):not([data-busy]):hover,.imu-preset:hover:not(:disabled):not([aria-pressed='true']){background:var(--dsw-alias-interactive-bg-hover);}
       }
       @media (pointer:coarse){
         .imu-input{font-size:16px;}
-        .imu-btn,.imu-tab,.imu-preset{min-height:40px;}
+        .imu-btn,.imu-tab,.imu-preset,.imu-theme-btn{min-height:40px;}
       }
       @container imu (max-width:700px){
         .imu-grid{grid-template-columns:minmax(0,1fr);}
@@ -418,7 +434,7 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion:reduce){
         .imu-media-layer,.imu-stage .imu-media-layer{transition:none;}
         .imu-status::before,.imu-skeleton{animation:none !important;}
-        .imu-switch::after,.imu-btn,.imu-drop,.imu-tile,.imu-progress>span{transition:none;}
+        .imu-switch::after,.imu-btn,.imu-theme-btn,.imu-drop,.imu-tile,.imu-progress>span{transition:none;}
       }
     `;
 
@@ -905,7 +921,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'layout'],
+      inject: ['slots', 'locale', 'layout', 'theme'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'immersive-ui: dictionaries');
         ctx.effect(() => () => disposeStore(), 'immersive-ui: client store');
@@ -934,6 +950,9 @@ window.__ModuleLoader__.load({
             ...props,
             onBack: () => {
               ctx.layout.selectPanel(null);
+            },
+            onThemePreferenceChange: (preference) => {
+              ctx.theme.setTheme(preference);
             },
           });
         }));
@@ -1387,6 +1406,50 @@ window.__ModuleLoader__.load({
         h('path', { d: 'M2.5 10v1.5a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V10' }));
     }
 
+    function ThemeLightIcon() {
+      return lineIcon(18, null,
+        h('circle', { cx: 8, cy: 8, r: 3 }),
+        h('path', { d: 'M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M12.6 3.4l-1.05 1.05M4.45 11.55 3.4 12.6' }));
+    }
+
+    function ThemeDarkIcon() {
+      return lineIcon(18, null,
+        h('path', { d: 'M12.8 9.7A5.2 5.2 0 0 1 6.3 3.2a5.4 5.4 0 1 0 6.5 6.5Z' }));
+    }
+
+    function ThemeAutoIcon() {
+      return lineIcon(18, null,
+        h('circle', { cx: 8, cy: 8, r: 5.5 }),
+        h('path', { d: 'M8 2.5a5.5 5.5 0 0 0 0 11Z', fill: 'currentColor', stroke: 'none' }));
+    }
+
+    /**
+     * DSH's persisted appearance preference. This is the host theme service,
+     * not a plugin-owned setting, so Settings and this control stay in sync.
+     */
+    function ThemeSwitch({ tr, value, onChange }) {
+      const options = [
+        { id: 'light', labelKey: 'themeLight', Icon: ThemeLightIcon },
+        { id: 'dark', labelKey: 'themeDark', Icon: ThemeDarkIcon },
+        { id: 'system', labelKey: 'themeAuto', Icon: ThemeAutoIcon },
+      ];
+      return h('div', {
+        className: 'imu-theme',
+        role: 'group',
+        'aria-label': tr('themeLabel'),
+      }, ...options.map(({ id, labelKey, Icon }) => h('button', {
+        key: id,
+        type: 'button',
+        className: 'imu-theme-btn',
+        'aria-label': tr(labelKey),
+        'aria-pressed': value === id,
+        title: tr(id === 'system' ? 'themeAutoHint' : labelKey),
+        onClick: () => {
+          if (typeof onChange === 'function') onChange(id);
+        },
+      }, h(Icon), h('span', { className: 'imu-theme-text' }, tr(labelKey)))));
+    }
+
     function CoverageArt({ area }) {
       const fill = (on) => ({ fill: 'currentColor', stroke: 'none', opacity: on ? 0.75 : 0.12 });
       return h('svg', {
@@ -1601,8 +1664,9 @@ window.__ModuleLoader__.load({
         h('p', { id: `${id}-hint`, className: 'imu-muted' }, hint));
     }
 
-    function BackgroundPanel({ t, onBack }) {
+    function BackgroundPanel({ t, onBack, useTheme, onThemePreferenceChange }) {
       const tr = (key, params) => (typeof t === 'function' ? t(key, params) : key);
+      const themePreference = useTheme((snapshot) => snapshot.preference);
       const snap = useImmersiveStore();
       const { status, state, saving, saveError, upload } = snap;
       const reduced = useReducedMotion();
@@ -2098,6 +2162,16 @@ window.__ModuleLoader__.load({
               : [progress, picker, stage, h('p', { key: 'caption', className: 'imu-muted imu-caption' }, tr('previewCaption'))],
             mediaNote !== null ? h('p', { className: 'imu-muted imu-note' }, mediaNote) : null),
           h('div', { className: 'imu-side' },
+            h('section', { className: 'imu-card', 'aria-labelledby': 'imu-theme-title' },
+              h('div', { className: 'imu-card-head' },
+                h('div', null,
+                  h('h2', { id: 'imu-theme-title', className: 'imu-h2' }, tr('themeLabel')),
+                  h('p', { className: 'imu-muted' }, tr('themeHint')))),
+              h(ThemeSwitch, {
+                tr,
+                value: themePreference,
+                onChange: onThemePreferenceChange,
+              })),
             h('section', { className: 'imu-card', 'aria-labelledby': 'imu-coverage-title' },
               h('div', { className: 'imu-card-head' },
                 h('h2', { id: 'imu-coverage-title', className: 'imu-h2' }, tr('coverageTitle'))),

@@ -5,6 +5,7 @@ import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
 
 const clientFile = fileURLToPath(new URL('../client.js', import.meta.url))
+const packageFile = fileURLToPath(new URL('../package.json', import.meta.url))
 
 function loadClientDefinition() {
   let definition = null
@@ -81,7 +82,7 @@ test('client module registers the sidebar entry, settings panel and conversation
     if (name === 'react-dom') return { createPortal: () => null }
     throw new Error(`unexpected module ${name}`)
   })
-  assert.deepEqual(Array.from(plugin.inject), ['slots', 'locale', 'layout'])
+  assert.deepEqual(Array.from(plugin.inject), ['slots', 'locale', 'layout', 'theme'])
 
   const { ctx, registrations, localeRegistrations } = createFakeContext()
   plugin.apply(ctx)
@@ -136,6 +137,11 @@ test('every UI string used by the client exists in both dictionaries', () => {
   const missing = [...code.matchAll(/\btr\('(\w+)'/g)].map((match) => match[1]).filter((key) => !en.has(key))
   assert.deepEqual(missing, [])
   assert.deepEqual(unused.filter((key) => !['image', 'video', 'saved', 'saving'].includes(key)), [])
+})
+
+test('the client manifest loads the host theme package', () => {
+  const manifest = JSON.parse(fs.readFileSync(packageFile, 'utf8'))
+  assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-theme'))
 })
 
 test('client styles use theme tokens instead of literal colours', () => {

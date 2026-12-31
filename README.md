@@ -10,6 +10,7 @@ Immersive conversation and sidebar backgrounds for DeepSeek Harness (DSH).
 
 - Adds a **Background** entry (`沉浸背景` in Chinese) to the DSH sidebar.
 - Opens a settings panel whose preview is a miniature DSH window, showing coverage, scrim, blur and the glass surfaces before you leave the panel.
+- Switches DSH between **Light**, **Dark**, and **Auto** (follow system) from an **Appearance** card above **Coverage**, using DSH's persisted appearance preference so the choice stays in sync with Settings.
 - Uses a local image or video, or an `http(s)` media link, as a backdrop for the conversation panel and/or the left sidebar.
 - Provides a theme-aware **scrim** (0–90%) and **blur** (0–24 px) so the transcript stays readable.
 - Shows video backgrounds muted and looping; they pause when the system requests reduced motion and while the page is hidden.
@@ -46,6 +47,8 @@ This version has no build output to generate and no post-install script to run.
 6. Use **Back to chat** to return to the conversation.
 
 Leaving the panel while an upload is running lets the upload finish in the background; coming back shows its progress. **Cancel** aborts it; the panel then re-checks Host state in case the file had already been stored. **Escape** closes the replace picker or the removal confirmation.
+
+The **Appearance** card sits at the top of the settings column, above **Coverage**. **Light** and **Dark** apply immediately; **Auto** follows the operating system's current appearance and updates when it changes. The preference is stored by DSH's theme service, not in the plugin's `state.json`, so it is the same value shown in DSH Settings.
 
 ### Supported media
 
