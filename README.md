@@ -9,7 +9,7 @@ Immersive conversation and sidebar backgrounds for DeepSeek Harness (DSH).
 ## What it does
 
 - Adds a **Background** entry (`沉浸背景` in Chinese) to the DSH sidebar.
-- Opens a settings panel with a live preview.
+- Opens a settings panel whose preview is a miniature DSH window, showing coverage, scrim, blur and the glass surfaces before you leave the panel.
 - Uses a local image or video, or an `http(s)` media link, as a backdrop for the conversation panel and/or the left sidebar.
 - Provides a theme-aware **scrim** (0–90%) and **blur** (0–24 px) so the transcript stays readable.
 - Shows video backgrounds muted and looping; they pause when the system requests reduced motion and while the page is hidden.
@@ -39,12 +39,13 @@ This version has no build output to generate and no post-install script to run.
 ## Use
 
 1. Open **Background** from the sidebar.
-2. Choose a file in the drop zone, or paste a link and select **As image** / **As video**.
-3. Use **Back to chat** to return to the conversation and see the result.
-4. Tune **Scrim** and **Blur** in the settings panel. The preview updates immediately; **Saving… / Saved** reports the Host write status.
-5. In **Coverage**, tick **Conversation panel** and/or **Left sidebar**. At least one area stays selected. Turn **Enable background** off to keep the chosen background without painting it. **Remove background** clears the source and deletes the stored local copy.
+2. Under **Local file**, choose a file or drag one anywhere onto the panel. Or switch to **Media link**, paste a URL and pick **Image** / **Video** (preselected from the file extension).
+3. Check the preview, then adjust **Coverage** (**Left sidebar** and/or **Conversation**; at least one stays selected).
+4. Under **Picture**, pick a preset (**Original** 0% / 0 px, **Default** 30% / 4 px, **Soft** 60% / 14 px) or tune **Scrim** and **Blur**. The header reports **Saving… / Saved / Not saved**; a failed save offers **Retry** and **Undo changes**.
+5. Below the preview, **Show background** turns it off without discarding it, **Replace** reopens the source picker, and **Remove** (after a confirmation) clears the source and deletes the stored local copy.
+6. Use **Back to chat** to return to the conversation.
 
-Leaving the panel while an upload is running lets the upload finish in the background. **Cancel** aborts it; the panel then re-checks Host state in case the file had already been stored.
+Leaving the panel while an upload is running lets the upload finish in the background; coming back shows its progress. **Cancel** aborts it; the panel then re-checks Host state in case the file had already been stored. **Escape** closes the replace picker or the removal confirmation.
 
 ### Supported media
 

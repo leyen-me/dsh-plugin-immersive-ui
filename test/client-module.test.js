@@ -118,3 +118,28 @@ test('client module registers the sidebar entry, settings panel and conversation
   for (const value of Object.values(dicts.zh)) assert.equal(typeof value, 'string')
   for (const value of Object.values(dicts.en)) assert.equal(typeof value, 'string')
 })
+
+test('every UI string used by the client exists in both dictionaries', () => {
+  const text = fs.readFileSync(clientFile, 'utf8')
+  const dictionary = (name) => {
+    const block = new RegExp(`const ${name} = \\{([\\s\\S]*?)\\n    \\};`).exec(text)[1]
+    return new Set([...block.matchAll(/^ {6}(\w+):/gm)].map((match) => match[1]))
+  }
+  const zh = dictionary('zh')
+  const en = dictionary('en')
+  assert.deepEqual([...zh].sort(), [...en].sort())
+
+  // Keys reach tr() directly, through conditionals, or via small helpers, so
+  // every dictionary entry must be referenced as a quoted literal somewhere.
+  const code = text.slice(text.indexOf('const CSS = `'))
+  const unused = [...en].filter((key) => key !== 'panel' && !code.includes(`'${key}'`))
+  const missing = [...code.matchAll(/\btr\('(\w+)'/g)].map((match) => match[1]).filter((key) => !en.has(key))
+  assert.deepEqual(missing, [])
+  assert.deepEqual(unused.filter((key) => !['image', 'video', 'saved', 'saving'].includes(key)), [])
+})
+
+test('client styles use theme tokens instead of literal colours', () => {
+  const text = fs.readFileSync(clientFile, 'utf8')
+  const css = /const CSS = `([\s\S]*?)`;/.exec(text)[1].replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i)
+})

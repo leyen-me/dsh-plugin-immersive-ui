@@ -26,7 +26,7 @@ npm run pack:check
   - `main` key `immersive-ui` for the settings panel;
   - `shell.overlay` id `immersive-ui-wallpaper` as a layout-neutral portal host. It renders nothing in the overlay seat; it portals a single wallpaper element under the AppFrame columns. The layer spans the union of the visible selected regions (main conversation root and/or sidebar column), so the same video continues across the sidebar and conversation instead of being rendered twice.
 
-The Client module keeps a small optimistic store shared by the panel and the frame-wide wallpaper layer. Host state remains authoritative: successful writes replace the local state, and failed writes surface a retryable status. `coverage.conversation` and `coverage.leftSidebar` are persisted alongside the media source and appearance settings.
+The Client module keeps a small optimistic store shared by the panel and the frame-wide wallpaper layer. Upload progress lives in the same store, so it survives the panel being closed and reopened. The panel preview is a decorative miniature of the DSH window: it must not use the `data-immersive-ui-*`, `data-slot` or other host hooks, and it paints a single media layer behind the union of the covered columns. Host state remains authoritative: successful writes replace the local state, and failed writes surface a retryable status. `coverage.conversation` and `coverage.leftSidebar` are persisted alongside the media source and appearance settings.
 
 ## Guidelines
 

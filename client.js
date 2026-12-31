@@ -38,53 +38,85 @@ window.__ModuleLoader__.load({
 
     const zh = {
       panel: '沉浸背景',
-      eyebrow: '沉浸式界面',
       title: '沉浸背景',
-      subtitle: '给你的对话换一幅画面。图片或视频会铺满你选择的界面区域，安静地待在内容背后。',
+      subtitle: '让一张图片或一段视频，安静地衬在对话与侧边栏之后。',
       backToChat: '返回对话',
       loading: '正在读取背景设置…',
-      loadError: '无法读取背景设置。',
+      loadError: '无法读取背景设置',
+      loadErrorHint: '请确认 DSH 仍在运行，然后重试。',
       retry: '重试',
+      revert: '撤销更改',
       saveError: '保存失败，修改可能还没有生效。',
       saved: '已保存',
       saving: '保存中…',
-      disabled: '已停用',
-      previewLabel: '预览',
-      previewEmptyTitle: '还没有背景',
-      previewEmptyBody: '上传一张图片或一段视频，或者粘贴媒体链接来开始。',
-      current: '当前背景',
-      none: '未设置',
+      unsaved: '未保存',
+      previewLabel: '效果预览',
+      previewBadge: '预览',
+      previewOff: '已关闭 · 仅预览',
+      previewLoading: '载入中…',
+      previewCaption: '选择背景后，这里会按你的覆盖范围和画面调节实时预览。',
+      mockNewSession: '新会话',
+      mockSessionOne: '本周计划',
+      mockSessionTwo: '发布说明草稿',
+      mockSessionThree: '读书笔记',
+      mockHeader: '本周计划',
+      mockUser: '帮我把这周要做的事理一理',
+      mockReply: '好的，按优先级分成三件事：先收尾发布，再整理反馈，最后写文档。',
+      mockComposer: '继续提问…',
       image: '图片',
       video: '视频',
       localFile: '本地文件',
-      enabled: '启用背景',
-      sourceTitle: '选择背景',
-      dropTitle: '选择图片或视频',
-      dropHint: '点击选择，或把文件拖到这里',
-      dropFormats: 'PNG、JPEG、WebP、GIF、AVIF、MP4、WebM、OGG · 最大 128 MB',
-      uploading: '正在上传 {name}',
+      link: '链接',
+      enabled: '显示背景',
+      replace: '更换',
+      remove: '移除',
+      removeQuestion: '移除背景？本地保存的副本会一并删除。',
+      removeLinkQuestion: '移除背景链接？',
+      confirmRemove: '确认移除',
       cancel: '取消',
-      or: '或者使用链接',
-      urlPlaceholder: '粘贴图片或视频链接',
+      close: '收起',
+      chooseTitle: '添加背景',
+      replaceTitle: '更换背景',
+      replaceHint: '新背景生效后会替换当前背景，旧的本地副本随之删除。',
+      sourceTabs: '背景来源',
+      tabFile: '本地文件',
+      tabLink: '媒体链接',
+      dropTitle: '拖入图片或视频',
+      dropHint: '或点击选择文件',
+      dropActive: '松开以使用这个文件',
+      dropFormats: 'PNG、JPEG、WebP、GIF、AVIF、MP4、WebM、OGG · 最大 128 MB',
+      privacyFile: '文件默认保存在这台电脑的 ~/.dsh/immersive-ui 目录，不会发送到远程服务器。',
+      privacyLink: '链接由浏览器直接加载，对方服务器可以看到这次请求。',
+      uploading: '正在上传 {name}',
+      processing: '正在处理…',
+      uploadProgress: '{loaded} / {total}',
+      uploadKeeps: '离开此页面，上传也会继续。',
+      updated: '背景已更新',
+      removed: '背景已移除',
+      urlLabel: '图片或视频链接',
+      urlPlaceholder: 'https://example.com/wallpaper.mp4',
       urlTypeLabel: '链接类型',
-      urlTypeImage: '作为图片',
-      urlTypeVideo: '作为视频',
       applyLink: '应用链接',
-      invalidUrl: '请输入 http:// 或 https:// 开头的链接。',
-      remove: '移除背景',
+      invalidUrl: '请输入 http:// 或 https:// 开头、且不含账号密码的链接。',
       coverageTitle: '覆盖范围',
-      coverageHint: '选择背景显示在哪些区域；多个区域共用同一幅连续背景，至少会保留一个。',
+      coverageHint: '多个区域共用同一幅连续画面。',
+      coverageLocked: '至少保留一个区域。',
       coverageConversation: '对话面板',
-      coverageConversationHint: '标题栏、消息区和输入区',
+      coverageConversationHint: '消息与输入区',
       coverageSidebar: '左侧边栏',
-      coverageSidebarHint: '导航、工作区和会话列表背后',
-      lookTitle: '氛围调节',
-      scrimLabel: '背景遮罩',
-      scrimHint: '用界面底色覆盖背景，让文字保持清晰。',
-      blurLabel: '背景模糊',
-      blurHint: '虚化细节，留下朦胧的氛围。',
-      videoHint: '视频会静音循环播放；系统开启“减弱动态效果”时会暂停。GIF 等动图仍可能播放。',
-      privacy: '本地文件默认保存在这台电脑的 ~/.dsh/immersive-ui 目录，不会发送到远程服务器。链接由浏览器直接加载。',
+      coverageSidebarHint: '导航与会话列表',
+      lookTitle: '画面调节',
+      presets: '快速预设',
+      presetClear: '原画',
+      presetBalanced: '默认',
+      presetSoft: '柔和',
+      scrimLabel: '遮罩',
+      scrimHint: '用界面底色盖住背景，让文字更清楚。',
+      blurLabel: '模糊',
+      blurHint: '虚化画面细节。0 为完全清晰。',
+      videoHint: '视频静音循环播放，页面隐藏时暂停。',
+      videoReduced: '系统已开启“减弱动态效果”，视频保持暂停。',
+      gifHint: '系统已开启“减弱动态效果”，但 GIF 等动图仍可能播放。',
       mediaFailed: '无法加载这个背景，请检查文件或链接是否可用。',
       unsupportedType: '只支持 PNG、JPEG、WebP、GIF、AVIF、MP4、WebM 和 OGG。',
       tooLarge: '文件不能超过 128 MB。',
@@ -94,53 +126,85 @@ window.__ModuleLoader__.load({
 
     const en = {
       panel: 'Background',
-      eyebrow: 'IMMERSIVE UI',
       title: 'Immersive background',
-      subtitle: 'Give your conversations a new backdrop. An image or video fills the areas you choose, quietly behind the interface.',
+      subtitle: 'Let an image or video sit quietly behind your conversation and sidebar.',
       backToChat: 'Back to chat',
       loading: 'Loading background settings…',
-      loadError: 'Could not load background settings.',
+      loadError: 'Could not load background settings',
+      loadErrorHint: 'Check that DSH is still running, then try again.',
       retry: 'Retry',
+      revert: 'Undo changes',
       saveError: 'Couldn’t save your changes; they may not be applied yet.',
       saved: 'Saved',
       saving: 'Saving…',
-      disabled: 'Turned off',
-      previewLabel: 'Preview',
-      previewEmptyTitle: 'No background yet',
-      previewEmptyBody: 'Upload an image or video, or paste a media link to get started.',
-      current: 'Current background',
-      none: 'Not set',
+      unsaved: 'Not saved',
+      previewLabel: 'Preview of the result',
+      previewBadge: 'Preview',
+      previewOff: 'Off · preview only',
+      previewLoading: 'Loading…',
+      previewCaption: 'Once you pick a background, your coverage and picture settings preview here live.',
+      mockNewSession: 'New session',
+      mockSessionOne: 'This week',
+      mockSessionTwo: 'Release notes',
+      mockSessionThree: 'Reading list',
+      mockHeader: 'This week',
+      mockUser: 'Help me sort out what to do this week',
+      mockReply: 'Sure. Three things by priority: ship the release, triage feedback, then write the docs.',
+      mockComposer: 'Ask a follow-up…',
       image: 'Image',
       video: 'Video',
       localFile: 'Local file',
-      enabled: 'Enable background',
-      sourceTitle: 'Choose a background',
-      dropTitle: 'Choose an image or video',
-      dropHint: 'Click to browse, or drop a file here',
-      dropFormats: 'PNG, JPEG, WebP, GIF, AVIF, MP4, WebM, OGG · up to 128 MB',
-      uploading: 'Uploading {name}',
+      link: 'Link',
+      enabled: 'Show background',
+      replace: 'Replace',
+      remove: 'Remove',
+      removeQuestion: 'Remove the background? The stored local copy is deleted too.',
+      removeLinkQuestion: 'Remove the background link?',
+      confirmRemove: 'Remove background',
       cancel: 'Cancel',
-      or: 'Or use a link',
-      urlPlaceholder: 'Paste an image or video URL',
+      close: 'Close',
+      chooseTitle: 'Add a background',
+      replaceTitle: 'Replace background',
+      replaceHint: 'The new background takes over once applied, and the old local copy is deleted.',
+      sourceTabs: 'Background source',
+      tabFile: 'Local file',
+      tabLink: 'Media link',
+      dropTitle: 'Drop an image or video',
+      dropHint: 'or click to choose a file',
+      dropActive: 'Release to use this file',
+      dropFormats: 'PNG, JPEG, WebP, GIF, AVIF, MP4, WebM, OGG · up to 128 MB',
+      privacyFile: 'By default, files stay on this computer in ~/.dsh/immersive-ui and are never sent to a remote server.',
+      privacyLink: 'Your browser loads links directly, so that server can see the request.',
+      uploading: 'Uploading {name}',
+      processing: 'Processing…',
+      uploadProgress: '{loaded} of {total}',
+      uploadKeeps: 'The upload continues if you leave this page.',
+      updated: 'Background updated',
+      removed: 'Background removed',
+      urlLabel: 'Image or video link',
+      urlPlaceholder: 'https://example.com/wallpaper.mp4',
       urlTypeLabel: 'Link type',
-      urlTypeImage: 'As image',
-      urlTypeVideo: 'As video',
       applyLink: 'Apply link',
-      invalidUrl: 'Enter a link starting with http:// or https://.',
-      remove: 'Remove background',
+      invalidUrl: 'Enter an http:// or https:// link without a username or password.',
       coverageTitle: 'Coverage',
-      coverageHint: 'Choose where the background appears. Multiple areas share one continuous backdrop, and at least one area stays selected.',
-      coverageConversation: 'Conversation panel',
-      coverageConversationHint: 'Header, messages and composer',
+      coverageHint: 'Selected areas share one continuous picture.',
+      coverageLocked: 'At least one area stays selected.',
+      coverageConversation: 'Conversation',
+      coverageConversationHint: 'Header, messages, composer',
       coverageSidebar: 'Left sidebar',
-      coverageSidebarHint: 'Behind navigation and the workspace list',
-      lookTitle: 'Finishing touches',
+      coverageSidebarHint: 'Navigation and sessions',
+      lookTitle: 'Picture',
+      presets: 'Presets',
+      presetClear: 'Original',
+      presetBalanced: 'Default',
+      presetSoft: 'Soft',
       scrimLabel: 'Scrim',
-      scrimHint: 'Veils the media with the interface colour so text stays readable.',
+      scrimHint: 'Veils the picture with the interface colour so text is easier to read.',
       blurLabel: 'Blur',
-      blurHint: 'Softens detail while keeping the mood.',
-      videoHint: 'Videos loop silently and pause when your system asks to reduce motion. Animated GIFs may still play.',
-      privacy: 'By default, local files stay on this computer in ~/.dsh/immersive-ui and are never sent to a remote server. Links are loaded directly by your browser.',
+      blurHint: 'Softens picture detail. 0 keeps it sharp.',
+      videoHint: 'Video loops silently and pauses while the page is hidden.',
+      videoReduced: 'Your system asks to reduce motion, so video stays paused.',
+      gifHint: 'Your system asks to reduce motion, but animated images such as GIF may still play.',
       mediaFailed: 'This background couldn’t be loaded. Check that the file or link is accessible.',
       unsupportedType: 'Only PNG, JPEG, WebP, GIF, AVIF, MP4, WebM and OGG are supported.',
       tooLarge: 'The file must be 128 MB or smaller.',
@@ -195,122 +259,166 @@ window.__ModuleLoader__.load({
       .imu-scrim{position:absolute;inset:0;pointer-events:none;}
 
       /* Settings page. */
-      .imu-page{display:flex;width:100%;height:100%;min-width:0;min-height:0;overflow:auto;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:14px;line-height:1.6;}
+      .imu-page{width:100%;height:100%;min-width:0;min-height:0;overflow:auto;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;}
       .imu-page,.imu-page *{box-sizing:border-box;}
-      .imu-content{width:100%;max-width:calc(1040px + 2 * clamp(24px,4vw,48px));margin:0 auto;padding:28px clamp(24px,4vw,48px) 48px;container-type:inline-size;container-name:imu;}
+      .imu-content{width:100%;max-width:calc(1080px + 2 * clamp(20px,4vw,48px));margin:0 auto;padding:28px clamp(20px,4vw,48px) 48px;container:imu / inline-size;}
       [data-platform='darwin'] .imu-content{padding-top:calc(28px + var(--dsh-frame-top-clearance,0px));}
-      .imu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px;}
-      .imu-head-copy{min-width:0;}
-      .imu-eyebrow{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1;font-weight:500;letter-spacing:.02em;}
-      .imu-title{margin:12px 0 0;font-size:20px;line-height:28px;font-weight:500;}
-      .imu-subtitle{margin:6px 0 0;max-width:640px;color:var(--dsw-alias-label-secondary);font-size:14px;line-height:1.6;}
-      .imu-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start;}
-      .imu-stack{display:flex;flex-direction:column;gap:20px;min-width:0;}
-      .imu-card{min-width:0;padding:20px;border:1px solid var(--dsw-alias-border-l1);border-radius:14px;background:var(--dsw-alias-bg-layer-1);}
-      .imu-preview-card{padding:14px;}
-      .imu-center-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:240px;padding:32px 24px;text-align:center;color:var(--dsw-alias-label-secondary);}
-      .imu-center-title{color:var(--dsw-alias-label-primary);font-size:14px;font-weight:500;}
-      .imu-spinner{width:22px;height:22px;border:2px solid var(--dsw-alias-border-l2);border-top-color:var(--dsw-alias-brand-primary);border-radius:50%;animation:imu-spin .85s linear infinite;}
-      @keyframes imu-spin{to{transform:rotate(360deg);}}
-      .imu-preview{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--dsw-alias-bg-layer-2);isolation:isolate;}
-      .imu-preview .imu-media-layer{transition:opacity 320ms ease;}
-      .imu-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary);}
-      .imu-empty-title{color:var(--dsw-alias-label-primary);font-size:14px;font-weight:500;}
-      .imu-empty-body{margin:0;max-width:340px;font-size:12px;line-height:1.6;}
-      .imu-preview-badge{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1) 80%,transparent);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-base) 78%,transparent);backdrop-filter:blur(8px);color:var(--dsw-alias-label-primary);font-size:11px;line-height:1;font-weight:500;}
-      .imu-preview-error{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,transparent);backdrop-filter:blur(8px);color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.5;text-align:center;}
-      .imu-preview-error .imu-link{color:inherit;text-decoration:underline;}
-      .imu-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 4px 2px;}
-      .imu-meta-info{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-size:12px;}
-      .imu-meta-side{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;}
-      .imu-pill{display:inline-flex;align-items:center;min-height:20px;padding:2px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:11px;line-height:1.3;white-space:nowrap;}
-      .imu-pill--error{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 35%,var(--dsw-alias-border-l1));color:var(--dsw-alias-state-error-primary);}
-      .imu-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 35%,var(--dsw-alias-border-l1));border-radius:10px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 7%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-state-error-primary);font-size:13px;}
-      .imu-h2{margin:0 0 14px;font-size:15px;line-height:22px;font-weight:600;}
-      .imu-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;}
-      .imu-switch-row[data-disabled='true'] .imu-switch-label{opacity:.6;}
-      .imu-switch-label{color:var(--dsw-alias-label-secondary);font-size:13px;}
-      .imu-switch{position:relative;display:inline-flex;flex:none;align-items:center;width:38px;height:22px;padding:0;border:1px solid var(--dsw-alias-border-l2);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-secondary) 18%,var(--dsw-alias-bg-layer-1));cursor:pointer;transition:background-color 140ms ease,border-color 140ms ease;}
-      .imu-switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-switch-thumb,var(--dsw-alias-bg-base));box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-label-primary) 24%,transparent);transition:transform 140ms ease;}
-      .imu-switch[aria-checked='true']{border-color:transparent;background:var(--dsw-alias-brand-primary);}
-      .imu-switch[aria-checked='true']::after{transform:translateX(16px);}
-      .imu-switch:disabled{cursor:not-allowed;opacity:.45;}
-      .imu-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;padding:20px 16px;border:1px dashed var(--dsw-alias-border-l2);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-bg-base) 55%,transparent);color:var(--dsw-alias-label-primary);font:inherit;text-align:center;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease;}
-      .imu-drop:disabled{cursor:not-allowed;opacity:.55;}
-      .imu-drop-glyph{display:block;margin-bottom:2px;color:var(--dsw-alias-brand-primary);}
-      .imu-drop-title{font-size:13px;font-weight:500;line-height:1.5;}
-      .imu-drop-hint{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.5;}
-      .imu-drop-formats{color:var(--dsw-alias-label-secondary);font-size:11px;line-height:1.5;opacity:.88;}
+      .imu-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;margin-bottom:24px;}
+      .imu-head-copy{flex:1 1 280px;min-width:0;}
+      .imu-title{margin:0;font-size:18px;line-height:28px;font-weight:500;}
+      .imu-subtitle{margin:2px 0 0;color:var(--dsw-alias-label-secondary);}
+      .imu-head-side{display:flex;align-items:center;gap:14px;}
+      .imu-status{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;white-space:nowrap;}
+      .imu-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-success-primary);}
+      .imu-status[data-state='saving']::before{background:var(--dsw-alias-state-warn-primary);animation:imu-pulse 1s ease-in-out infinite;}
+      .imu-status[data-state='error']{color:var(--dsw-alias-state-error-primary);}
+      .imu-status[data-state='error']::before{background:var(--dsw-alias-state-error-primary);}
+      @keyframes imu-pulse{50%{opacity:.35;}}
+      .imu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+      .imu-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(264px,34%,312px);gap:20px;align-items:start;}
+      .imu-main,.imu-side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+      .imu-side{position:sticky;top:16px;}
+      .imu-card{min-width:0;padding:16px;border:0.5px solid var(--dsw-alias-settings-card-stroke,var(--dsw-alias-border-l4));border-radius:var(--dsw-radius-xl,20px);background:var(--dsw-alias-settings-card-fill,var(--dsw-alias-bg-layer-2));}
+      .imu-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+      .imu-h2{margin:0;font-size:13px;line-height:22px;font-weight:500;}
+      .imu-muted{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;}
+      .imu-error-text{margin:8px 0 0;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:18px;}
+      .imu-alert{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:16px;padding:10px 12px 10px 16px;border:0.5px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 45%,transparent);border-radius:var(--dsw-radius-md,12px);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 7%,transparent);color:var(--dsw-alias-state-error-primary);}
+      .imu-alert-actions{display:flex;gap:8px;}
+
+      .imu-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:0.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,12px);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;white-space:nowrap;cursor:pointer;transition:background-color 120ms ease,opacity 120ms ease;}
+      .imu-btn:disabled{cursor:not-allowed;opacity:.4;}
+      .imu-btn--primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill,var(--dsw-alias-brand-primary));color:var(--dsw-alias-label-primary-foreground,var(--dsw-alias-bg-base));}
+      .imu-btn--ghost{border-color:transparent;color:var(--dsw-alias-label-secondary);}
+      .imu-btn--danger{border-color:transparent;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent);color:var(--dsw-alias-state-error-primary);}
+
+      /* Miniature of the DSH window: one media layer behind the covered columns. */
+      .imu-stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;isolation:isolate;container:imu-stage / inline-size;border:0.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-base);}
+      .imu-stage-art{position:absolute;top:0;bottom:0;overflow:hidden;}
+      .imu-stage .imu-media-layer{transition:opacity 320ms ease;}
+      .imu-mock{position:absolute;inset:0;display:grid;grid-template-columns:26% minmax(0,1fr);font-size:clamp(8px,1.75cqw,13px);line-height:1.55;pointer-events:none;user-select:none;}
+      .imu-mock-side{display:flex;flex-direction:column;gap:.5em;min-width:0;padding:1.4em .9em;border-right:0.5px solid var(--dsw-alias-border-l3);background:var(--dsw-specific-sidebar-fill,var(--dsw-alias-bg-layer-1));}
+      .imu-mock-item{overflow:hidden;padding:.35em .7em;border-radius:.6em;text-overflow:ellipsis;white-space:nowrap;}
+      .imu-mock-item--new{margin-bottom:.8em;border:0.5px solid var(--dsw-alias-border-l3);text-align:center;}
+      .imu-mock-item[data-active]{background:var(--dsw-alias-interactive-bg-active);font-weight:500;}
+      .imu-mock-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--dsw-alias-bg-base);}
+      .imu-mock-side[data-covered],.imu-mock-main[data-covered]{background:transparent;}
+      .imu-mock-header{padding:1em 1.6em;font-weight:500;}
+      .imu-mock-thread{display:flex;flex:1;flex-direction:column;gap:1em;min-height:0;overflow:hidden;padding:.6em 9%;}
+      .imu-mock-bubble{align-self:flex-end;max-width:80%;padding:.6em 1em;border-radius:1.3em;background:var(--dsw-specific-bubble,var(--dsw-alias-bg-layer-2));}
+      .imu-mock-reply{margin:0;}
+      .imu-mock-code{display:flex;flex-direction:column;gap:.55em;padding:.9em 1em;border-radius:1em;background:var(--dsw-alias-markdown-code-block,var(--dsw-alias-bg-module-platform));}
+      .imu-mock-code i{height:.45em;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 28%,transparent);}
+      .imu-mock-composer{display:flex;align-items:center;justify-content:space-between;gap:1em;margin:0 7% 1.2em;padding:.9em .9em .9em 1.3em;border:0.5px solid var(--dsw-alias-border-l3);border-radius:1.6em;background:var(--dsw-specific-input-major,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-secondary);}
+      .imu-mock-composer i{width:2em;height:2em;flex:none;border-radius:50%;background:var(--dsw-alias-brand-primary);}
+      .imu-mock[data-glass] .imu-mock-bubble,.imu-mock[data-glass] .imu-mock-code,.imu-mock[data-glass] .imu-mock-composer{-webkit-backdrop-filter:blur(8px) saturate(1.06);backdrop-filter:blur(8px) saturate(1.06);}
+      .imu-mock[data-glass] .imu-mock-bubble{background:color-mix(in srgb,var(--dsw-specific-bubble,var(--dsw-alias-bg-layer-2)) 76%,transparent);}
+      .imu-mock[data-glass] .imu-mock-code{background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 82%,transparent);}
+      .imu-mock[data-glass] .imu-mock-composer{background:color-mix(in srgb,var(--dsw-specific-input-major,var(--dsw-alias-bg-layer-1)) 78%,transparent);}
+      .imu-badge{position:absolute;top:10px;right:10px;padding:2px 9px;border:0.5px solid var(--dsw-alias-border-l3);border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-base) 86%,transparent);font-size:11px;line-height:16px;}
+      .imu-stage-error{position:absolute;left:50%;top:50%;display:flex;width:min(360px,calc(100% - 24px));flex-direction:column;align-items:center;gap:10px;padding:14px;transform:translate(-50%,-50%);border:0.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:18px;text-align:center;}
+      .imu-stage-drop{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--dsw-alias-label-primary);border-radius:var(--dsw-radius-md,12px);background:color-mix(in srgb,var(--dsw-alias-bg-base) 84%,transparent);font-size:14px;font-weight:500;pointer-events:none;}
+      .imu-caption{margin:0 4px;}
+
+      .imu-sourcebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 16px;}
+      .imu-source-info{display:flex;flex:1 1 220px;align-items:center;gap:12px;min-width:0;}
+      .imu-source-icon{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);}
+      .imu-source-copy{min-width:0;}
+      .imu-source-name,.imu-ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .imu-source-name{font-weight:500;}
+      .imu-source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+      .imu-switch-label{display:inline-flex;align-items:center;gap:8px;margin-left:8px;white-space:nowrap;cursor:pointer;}
+      .imu-switch{position:relative;flex:none;width:36px;height:20px;padding:0;border:0;border-radius:999px;background:var(--dsw-alias-border-l3);cursor:pointer;}
+      .imu-switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-switch-thumb,var(--dsw-alias-bg-base));transition:transform 120ms ease;}
+      .imu-switch[aria-checked='true']{background:var(--dsw-alias-brand-primary);}
+      .imu-switch[aria-checked='true']::after{transform:translateX(16px);background:var(--dsw-alias-label-primary-foreground,var(--dsw-alias-bg-base));}
+      .imu-switch:disabled{cursor:not-allowed;opacity:.5;}
+      .imu-confirm{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding-top:12px;border-top:0.5px solid var(--dsw-alias-border-l2);}
+      .imu-confirm>span{flex:1 1 200px;}
+
+      .imu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:12px;padding:3px;border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-module-platform);}
+      .imu-tab{height:30px;padding:0 10px;border:0.5px solid transparent;border-radius:var(--dsw-radius-md,12px);background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;cursor:pointer;}
+      .imu-tab[aria-selected='true']{border-color:var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);font-weight:500;}
+      .imu-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:168px;margin-bottom:10px;padding:20px 16px;border:1px dashed var(--dsw-alias-border-l4);border-radius:var(--dsw-radius-lg,16px);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;text-align:center;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease;}
+      .imu-drop[data-drag='true']{border-color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover);}
+      .imu-drop-glyph{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:6px;border-radius:50%;background:var(--dsw-alias-bg-module-platform);}
+      .imu-drop-title{font-size:14px;font-weight:500;}
+      .imu-drop-formats{margin-top:8px;color:var(--dsw-alias-label-secondary);font-size:11px;line-height:16px;}
       .imu-file-input{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;}
-      .imu-upload{margin-top:12px;padding:12px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-base);}
+      .imu-field-label{display:block;margin-bottom:6px;font-weight:500;}
+      .imu-input{width:100%;height:36px;padding:0 12px;border:0.5px solid var(--dsw-alias-border-l4);border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;}
+      .imu-input::placeholder{color:var(--dsw-alias-label-tertiary,var(--dsw-alias-label-secondary));}
+      .imu-input[aria-invalid='true']{border-color:var(--dsw-alias-state-error-primary);}
+      .imu-link-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;}
+      .imu-seg{display:inline-flex;gap:2px;margin:0;padding:3px;border:0;border-radius:var(--dsw-radius-md,12px);background:var(--dsw-alias-bg-module-platform);}
+      .imu-seg label{position:relative;}
+      .imu-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+      .imu-seg span{display:block;padding:2px 14px;border:0.5px solid transparent;border-radius:var(--dsw-radius-sm,8px);color:var(--dsw-alias-label-secondary);}
+      .imu-seg input:checked+span{border-color:var(--dsw-alias-border-l3);background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);font-weight:500;}
+      .imu-seg input:focus-visible+span{outline:2px solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)));outline-offset:1px;}
       .imu-upload-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-      .imu-upload-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-size:12px;}
-      .imu-progress{height:6px;margin-top:10px;overflow:hidden;border-radius:999px;background:var(--dsw-alias-bg-layer-2);}
+      .imu-progress{height:4px;margin:10px 0 8px;overflow:hidden;border-radius:999px;background:var(--dsw-alias-bg-module-platform);}
       .imu-progress>span{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-brand-primary);transition:width 180ms ease;}
-      .imu-upload-pct{margin-top:6px;color:var(--dsw-alias-label-secondary);font-size:11px;font-variant-numeric:tabular-nums;text-align:right;}
-      .imu-or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--dsw-alias-label-secondary);font-size:12px;}
-      .imu-or::before,.imu-or::after{content:'';flex:1;height:1px;background:var(--dsw-alias-border-l1);}
-      .imu-coverage-hint{margin:-8px 0 12px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .imu-check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:color-mix(in srgb,var(--dsw-alias-bg-base) 45%,transparent);cursor:pointer;}
-      .imu-check-row+.imu-check-row{margin-top:8px;}
-      .imu-check-row:has(input:disabled){cursor:not-allowed;opacity:.62;}
-      .imu-check-row input[type='checkbox']{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}
-      .imu-check-row input[type='checkbox']:disabled{cursor:not-allowed;}
-      .imu-check-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
-      .imu-check-title{color:var(--dsw-alias-label-primary);font-size:13px;font-weight:500;}
-      .imu-check-hint{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .imu-url-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
-      .imu-input,.imu-select{height:34px;min-width:0;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:20px;transition:border-color 140ms ease;}
-      .imu-input{flex:1 1 200px;width:auto;}
-      .imu-select{flex:0 0 auto;padding:0 7px;}
-      .imu-input::placeholder{color:var(--dsw-alias-label-secondary);opacity:.8;}
-      .imu-url-form .imu-btn{flex:0 0 auto;}
-      .imu-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 13px;border:0.5px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:20px;white-space:nowrap;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease,opacity 140ms ease;}
-      .imu-btn:disabled{cursor:not-allowed;opacity:.5;}
-      .imu-btn--primary{border-color:transparent;background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-base);}
-      .imu-btn--danger{height:30px;border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 35%,var(--dsw-alias-border-l1));background:transparent;color:var(--dsw-alias-state-error-primary);}
-      .imu-link{display:inline-flex;align-items:center;padding:0;border:0;background:transparent;color:var(--dsw-alias-brand-primary);font:inherit;font-size:12px;line-height:1.5;cursor:pointer;white-space:nowrap;}
-      .imu-link:disabled{cursor:not-allowed;opacity:.5;}
-      .imu-note{margin:10px 0 0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .imu-note--error{color:var(--dsw-alias-state-error-primary);}
-      .imu-remove-row{display:flex;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1);}
-      .imu-field{display:flex;flex-direction:column;gap:8px;}
-      .imu-field+.imu-field{margin-top:18px;}
-      .imu-field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
-      .imu-field-label{font-size:13px;font-weight:500;}
-      .imu-field-value{color:var(--dsw-alias-label-secondary);font-size:12px;font-variant-numeric:tabular-nums;}
-      .imu-field input[type='range']{width:100%;height:20px;margin:0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}
-      .imu-field input[type='range']:disabled{cursor:not-allowed;opacity:.55;}
-      .imu-field-hint{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .imu-footnote{margin:18px 2px 0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6;}
-      .imu-page button:focus-visible,.imu-page input:focus-visible,.imu-page select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}
+      .imu-upload-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-variant-numeric:tabular-nums;}
+
+      .imu-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+      .imu-tile{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:0.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,12px);cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease;}
+      .imu-tile[data-checked]{border-color:var(--dsw-alias-label-primary);box-shadow:inset 0 0 0 .5px var(--dsw-alias-label-primary);}
+      .imu-tile input{position:absolute;top:10px;right:10px;width:15px;height:15px;margin:0;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}
+      .imu-tile[data-locked],.imu-tile[data-locked] input{cursor:default;}
+      .imu-tile[data-busy]{opacity:.5;}
+      .imu-tile-art{display:block;color:var(--dsw-alias-label-primary);}
+      .imu-tile-title{font-weight:500;}
+
+      .imu-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;}
+      .imu-preset{height:28px;border:0.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-sm,8px);background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;}
+      .imu-preset[aria-pressed='true']{border-color:transparent;background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary);font-weight:500;}
+      .imu-preset:disabled{cursor:not-allowed;opacity:.4;}
+      .imu-field+.imu-field{margin-top:14px;}
+      .imu-field-head{display:flex;justify-content:space-between;gap:12px;}
+      .imu-field-head label{font-weight:500;}
+      .imu-field output{color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums;}
+      .imu-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:2px 0;border-radius:999px;background:transparent;cursor:pointer;}
+      .imu-range:disabled{cursor:not-allowed;opacity:.4;}
+      .imu-range::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,var(--dsw-alias-brand-primary) var(--imu-fill),var(--dsw-alias-border-l2) var(--imu-fill));}
+      .imu-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:3px solid var(--dsw-alias-brand-primary);border-radius:50%;background:var(--dsw-alias-bg-base);}
+      .imu-range::-moz-range-track{height:4px;border-radius:999px;background:var(--dsw-alias-border-l2);}
+      .imu-range::-moz-range-progress{height:4px;border-radius:999px;background:var(--dsw-alias-brand-primary);}
+      .imu-range::-moz-range-thumb{width:10px;height:10px;border:3px solid var(--dsw-alias-brand-primary);border-radius:50%;background:var(--dsw-alias-bg-base);}
+      .imu-note{margin:0 4px;}
+
+      .imu-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 24px;text-align:center;}
+      .imu-skeleton{border-radius:var(--dsw-radius-lg,16px);background:var(--dsw-alias-bg-skeleton,var(--dsw-alias-bg-module-platform));animation:imu-pulse 1.6s ease-in-out infinite;}
+
+      .imu-page button:focus-visible,.imu-page input:focus-visible{outline:2px solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary)));outline-offset:2px;}
       @media (hover:hover){
-        .imu-btn:hover:not(:disabled){border-color:var(--dsw-alias-border-l2);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,var(--dsw-alias-bg-layer-1));}
-        .imu-btn--primary:hover:not(:disabled){opacity:.88;}
-        .imu-btn--danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent);}
-        .imu-drop:hover:not(:disabled),.imu-drop[data-drag='true']{border-color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,var(--dsw-alias-bg-base));}
-        .imu-link:hover:not(:disabled){text-decoration:underline;}
-        .imu-input:hover:not(:disabled),.imu-select:hover:not(:disabled){border-color:var(--dsw-alias-border-l2);}
-        .imu-check-row:hover{border-color:var(--dsw-alias-border-l2);}
-        .imu-check-row:has(input:disabled):hover{border-color:var(--dsw-alias-border-l1);}
+        .imu-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);}
+        .imu-btn--primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-brand-primary));}
+        .imu-btn--danger:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent);}
+        .imu-drop:hover{border-color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);}
+        .imu-tab[aria-selected='false']:hover{color:var(--dsw-alias-label-primary);}
+        .imu-tile:not([data-locked]):not([data-busy]):hover,.imu-preset:hover:not(:disabled):not([aria-pressed='true']){background:var(--dsw-alias-interactive-bg-hover);}
       }
-      @media (max-width:900px){
+      @media (pointer:coarse){
+        .imu-input{font-size:16px;}
+        .imu-btn,.imu-tab,.imu-preset{min-height:40px;}
+      }
+      @container imu (max-width:700px){
         .imu-grid{grid-template-columns:minmax(0,1fr);}
+        .imu-side{position:static;}
       }
-      @container imu (max-width:900px){
-        .imu-grid{grid-template-columns:minmax(0,1fr);}
+      @container imu (max-width:420px){
+        .imu-switch-label{margin-left:auto;}
+        .imu-tile input{position:static;order:-1;}
       }
-      @media (max-width:720px){
-        .imu-head{flex-direction:column;gap:16px;}
-        .imu-content{padding-left:20px;padding-right:20px;}
-      }
-      @container imu (max-width:720px){
-        .imu-head{flex-direction:column;gap:16px;}
+      @container imu-stage (max-width:420px){
+        .imu-mock-code{display:none;}
       }
       @media (prefers-reduced-motion:reduce){
-        .imu-media-layer,.imu-preview .imu-media-layer{transition:none;}
-        .imu-spinner{animation:none;}
-        .imu-switch,.imu-switch::after,.imu-btn,.imu-drop,.imu-progress>span,.imu-input,.imu-select{transition:none;}
+        .imu-media-layer,.imu-stage .imu-media-layer{transition:none;}
+        .imu-status::before,.imu-skeleton{animation:none !important;}
+        .imu-switch::after,.imu-btn,.imu-drop,.imu-tile,.imu-progress>span{transition:none;}
       }
     `;
 
@@ -424,7 +532,9 @@ window.__ModuleLoader__.load({
       confirmedState: createDefaultState(),
       saving: false,
       saveError: null,
+      upload: { phase: 'idle' },
     };
+    let uploadController = null;
     const listeners = new Set();
     let loadPromise = null;
     let pendingPatch = null;
@@ -725,6 +835,66 @@ window.__ModuleLoader__.load({
       reconcileTimers.push(window.setTimeout(refresh, 900));
     }
 
+    function revertSave() {
+      if (saveTimer !== null) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
+      pendingPatch = null;
+      publish({ state: snapshot.confirmedState, saving: false, saveError: null });
+    }
+
+    // Upload progress lives in the store so it survives leaving the panel.
+    function beginUpload(file, fallbackName) {
+      if (snapshot.upload.phase === 'uploading') return false;
+      let code = null;
+      if (MEDIA_MIME[String(file.type || '').toLowerCase()] === undefined) code = 'unsupported_media_type';
+      else if (file.size > MAX_UPLOAD_BYTES) code = 'upload_too_large';
+      else if (file.size === 0) code = 'empty_upload';
+      if (code !== null) {
+        publish({ upload: { phase: 'error', code } });
+        return false;
+      }
+      const controller = new AbortController();
+      uploadController = controller;
+      publish({ upload: { phase: 'uploading', name: file.name || fallbackName, loaded: 0, total: file.size } });
+      void startBackgroundUpload(file, {
+        signal: controller.signal,
+        onProgress: (progress) => {
+          if (uploadController !== controller) return;
+          publish({
+            upload: {
+              ...snapshot.upload,
+              loaded: progress.loaded,
+              total: progress.total || snapshot.upload.total,
+            },
+          });
+        },
+      }).then(() => {
+        uploadController = null;
+        publish({ upload: { phase: 'done' } });
+      }).catch((error) => {
+        uploadController = null;
+        reconcileAfterUploadUncertainty();
+        publish({
+          upload: error?.code === 'aborted'
+            ? { phase: 'idle' }
+            : { phase: 'error', code: errorCode(error, 'upload_failed') },
+        });
+      });
+      return true;
+    }
+
+    function cancelUpload() {
+      if (uploadController !== null) uploadController.abort();
+      reconcileAfterUploadUncertainty();
+    }
+
+    function clearUpload() {
+      if (snapshot.upload.phase === 'uploading' || snapshot.upload.phase === 'idle') return;
+      publish({ upload: { phase: 'idle' } });
+    }
+
     function disposeStore() {
       if (saveTimer !== null) {
         clearTimeout(saveTimer);
@@ -858,13 +1028,20 @@ window.__ModuleLoader__.load({
       });
     }
 
-    function MediaLayer({ source, appearance, onError }) {
+    function MediaLayer({ source, appearance, onError, onReady }) {
       const url = sourceUrl(source);
-      const [ready, setReady] = useState(false);
+      const [readyKey, setReadyKey] = useState(null);
       const key = sourceKey(source);
-      useEffect(() => {
-        setReady(false);
-      }, [key]);
+      const ready = readyKey === key;
+      const handleReady = (event) => {
+        setReadyKey(key);
+        if (typeof onReady !== 'function') return;
+        const element = event?.target;
+        onReady({
+          width: element?.videoWidth || element?.naturalWidth || 0,
+          height: element?.videoHeight || element?.naturalHeight || 0,
+        });
+      };
       if (url === null || source.kind === 'none') return null;
       const blur = clamp(Number(appearance?.blur) || 0, 0, 24);
       const spread = blur > 0 ? blur * 2 + 2 : 0;
@@ -885,7 +1062,7 @@ window.__ModuleLoader__.load({
           src: url,
           className: 'imu-media',
           onError,
-          onReady: () => setReady(true),
+          onReady: handleReady,
         })
         : h('img', {
           className: 'imu-media',
@@ -894,12 +1071,12 @@ window.__ModuleLoader__.load({
           'aria-hidden': true,
           draggable: false,
           decoding: 'async',
-          onLoad: () => setReady(true),
+          onLoad: handleReady,
           onError,
         }));
     }
 
-    function BackgroundArt({ source, appearance, onError }) {
+    function BackgroundArt({ source, appearance, onError, onReady }) {
       const [failed, setFailed] = useState(false);
       const key = sourceKey(source);
       useEffect(() => {
@@ -911,6 +1088,7 @@ window.__ModuleLoader__.load({
         h(MediaLayer, {
           source,
           appearance,
+          onReady,
           onError: () => {
             setFailed(true);
             if (typeof onError === 'function') onError();
@@ -1164,40 +1342,62 @@ window.__ModuleLoader__.load({
     // Settings panel.
     // ---------------------------------------------------------------------
 
-    function BackgroundIcon({ size }) {
+    function lineIcon(size, props, ...children) {
       return h('svg', {
-        viewBox: '0 0 24 24',
+        viewBox: '0 0 16 16',
         width: size,
         height: size,
         fill: 'none',
         stroke: 'currentColor',
-        strokeWidth: 1.6,
+        strokeWidth: 1.3,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
         'aria-hidden': true,
         style: { display: 'block' },
-      },
-      h('rect', { x: 3.5, y: 5, width: 17, height: 14, rx: 2.5 }),
-      h('circle', { cx: 8.5, cy: 10, r: 1.3, fill: 'currentColor', stroke: 'none' }),
-      h('path', { d: 'M4.5 17.5 9.2 12.6l3.3 3.2 2.1-2 4.9 4.7' }));
+        ...props,
+      }, ...children);
     }
 
-    function UploadGlyph() {
+    /** Sidebar entry icon; the selected panel fills in the landscape. */
+    function BackgroundIcon({ size = 16, active = false }) {
+      return lineIcon(size, null,
+        h('rect', { x: 1.75, y: 2.75, width: 12.5, height: 10.5, rx: 2.75 }),
+        h('circle', { cx: 10.6, cy: 6, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+        h('path', {
+          d: 'M2.4 11.9 5.7 8.3l2.5 2.5 1.5-1.4 3.9 3.5',
+          fill: 'none',
+        }),
+        active
+          ? h('path', {
+            d: 'M2.4 11.9 5.7 8.3l2.5 2.5 1.5-1.4 3.9 3.5q-.6.3-1.5.3H4q-1.2 0-1.6-1.3Z',
+            fill: 'currentColor',
+          })
+          : null);
+    }
+
+    function VideoIcon() {
+      return lineIcon(18, null,
+        h('rect', { x: 1.75, y: 2.75, width: 12.5, height: 10.5, rx: 2.75 }),
+        h('path', { d: 'm6.6 5.8 4 2.2-4 2.2Z' }));
+    }
+
+    function UploadIcon() {
+      return lineIcon(18, null,
+        h('path', { d: 'M8 10.5v-8M5 5.2 8 2.3l3 2.9' }),
+        h('path', { d: 'M2.5 10v1.5a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V10' }));
+    }
+
+    function CoverageArt({ area }) {
+      const fill = (on) => ({ fill: 'currentColor', stroke: 'none', opacity: on ? 0.75 : 0.12 });
       return h('svg', {
-        className: 'imu-drop-glyph',
-        viewBox: '0 0 24 24',
-        width: 22,
-        height: 22,
-        fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: 1.6,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
+        className: 'imu-tile-art',
+        viewBox: '0 0 48 30',
+        width: 48,
+        height: 30,
         'aria-hidden': true,
       },
-      h('path', { d: 'M12 15V4.5' }),
-      h('path', { d: 'm8 8 4-4 4 4' }),
-      h('path', { d: 'M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14' }));
+      h('path', { d: 'M5 1h9v28H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4Z', ...fill(area === 'leftSidebar') }),
+      h('path', { d: 'M16 1h27a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H16Z', ...fill(area === 'conversation') }));
     }
 
     function errorMessage(code, fallbackKey, tr) {
@@ -1241,144 +1441,268 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function describeSource(source, tr) {
-      if (!source || source.kind === 'none') return tr('none');
-      const kind = source.type === 'video' ? tr('video') : tr('image');
-      if (source.kind === 'url') return `${kind} · ${source.url}`;
-      return `${kind} · ${source.label || tr('localFile')}`;
+    function sourceName(source, tr) {
+      if (source.kind === 'file') return source.label || tr('localFile');
+      try {
+        const parsed = new URL(source.url);
+        const last = parsed.pathname.split('/').filter(Boolean).pop();
+        return last ? `${parsed.hostname} / ${last}` : parsed.hostname;
+      } catch {
+        return source.url;
+      }
     }
 
-    function PanelHeader({ tr, onBack }) {
+    function formatBytes(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function PanelHeader({ tr, onBack, status }) {
       return h('header', { className: 'imu-head' },
         h('div', { className: 'imu-head-copy' },
-          h('div', { className: 'imu-eyebrow' }, tr('eyebrow')),
           h('h1', { className: 'imu-title' }, tr('title')),
           h('p', { className: 'imu-subtitle' }, tr('subtitle'))),
-        h('button', {
-          type: 'button',
-          className: 'imu-btn imu-btn--primary',
-          onClick: () => {
-            if (typeof onBack === 'function') onBack();
+        h('div', { className: 'imu-head-side' },
+          status,
+          h('button', {
+            type: 'button',
+            className: 'imu-btn',
+            onClick: () => {
+              if (typeof onBack === 'function') onBack();
+            },
           },
-        }, tr('backToChat')));
+          lineIcon(14, null, h('path', { d: 'M13 8H3.5M7 4 3 8l4 4' })),
+          tr('backToChat'))));
+    }
+
+    function PageShell({ children, ...props }) {
+      return h('div', { className: 'imu-page', ...props },
+        h('style', null, CSS),
+        h('div', { className: 'imu-content' }, children));
+    }
+
+    /**
+     * A miniature DSH window. Like the real wallpaper it paints one media layer
+     * behind the union of the covered columns, so coverage, scrim, blur and the
+     * glass modules can be judged before leaving the panel.
+     */
+    function PreviewStage({ tr, state, attempt, badge, dragging, failed, onReady, onError, onRetry, onReplace }) {
+      const ref = useRef(null);
+      const [scale, setScale] = useState(0.5);
+      const { source, appearance, coverage } = state;
+      const hasSource = source.kind !== 'none';
+      const painted = hasSource && !failed;
+      const covered = {
+        conversation: painted && coverage.conversation,
+        leftSidebar: painted && coverage.leftSidebar,
+      };
+
+      // Blur is in screen pixels, so shrink it along with the miniature.
+      useEffect(() => {
+        const element = ref.current;
+        if (element === null || typeof ResizeObserver === 'undefined') return undefined;
+        const observer = new ResizeObserver(() => {
+          if (window.innerWidth > 0) setScale(clamp(element.clientWidth / window.innerWidth, 0.2, 1));
+        });
+        observer.observe(element);
+        return () => observer.disconnect();
+      }, []);
+
+      const artStyle = {
+        left: covered.leftSidebar ? '0%' : '26%',
+        right: covered.conversation ? '0%' : '74%',
+      };
+      const item = (key, extra) => h('div', { className: 'imu-mock-item', ...extra }, tr(key));
+
+      return h('div', { ref, className: 'imu-stage', role: 'group', 'aria-label': tr('previewLabel') },
+        hasSource
+          ? h('div', { className: 'imu-stage-art', style: artStyle },
+            h(BackgroundArt, {
+              key: `${sourceKey(source)}:${attempt}`,
+              source,
+              appearance: { scrim: appearance.scrim, blur: appearance.blur * scale },
+              onReady,
+              onError,
+            }))
+          : null,
+        h('div', { className: 'imu-mock', 'data-glass': painted ? '' : undefined, 'aria-hidden': true },
+          h('div', { className: 'imu-mock-side', 'data-covered': covered.leftSidebar ? '' : undefined },
+            item('mockNewSession', { className: 'imu-mock-item imu-mock-item--new' }),
+            item('mockSessionOne', { 'data-active': '' }),
+            item('mockSessionTwo'),
+            item('mockSessionThree')),
+          h('div', { className: 'imu-mock-main', 'data-covered': covered.conversation ? '' : undefined },
+            h('div', { className: 'imu-mock-header' }, tr('mockHeader')),
+            h('div', { className: 'imu-mock-thread' },
+              h('div', { className: 'imu-mock-bubble' }, tr('mockUser')),
+              h('p', { className: 'imu-mock-reply' }, tr('mockReply')),
+              h('div', { className: 'imu-mock-code' },
+                h('i', { style: { width: '46%' } }),
+                h('i', { style: { width: '72%' } }),
+                h('i', { style: { width: '58%' } }))),
+            h('div', { className: 'imu-mock-composer' }, h('span', null, tr('mockComposer')), h('i')))),
+        badge !== null ? h('span', { className: 'imu-badge' }, badge) : null,
+        failed && hasSource
+          ? h('div', { className: 'imu-stage-error', role: 'alert' },
+            h('span', null, tr('mediaFailed')),
+            h('div', { className: 'imu-alert-actions' },
+              h('button', { type: 'button', className: 'imu-btn', onClick: onRetry }, tr('retry')),
+              h('button', { type: 'button', className: 'imu-btn', onClick: onReplace }, tr('replace'))))
+          : null,
+        dragging ? h('div', { className: 'imu-stage-drop' }, tr('dropActive')) : null);
+    }
+
+    function UploadProgress({ tr, upload, cancelRef, onCancel }) {
+      const percent = upload.total > 0
+        ? clamp(Math.round((upload.loaded / upload.total) * 100), 0, 100)
+        : 0;
+      return h('section', { className: 'imu-card' },
+        h('div', { className: 'imu-upload-head' },
+          h('span', { id: 'imu-upload-label', className: 'imu-ellipsis', title: upload.name },
+            tr('uploading', { name: upload.name })),
+          h('button', { ref: cancelRef, type: 'button', className: 'imu-btn', onClick: onCancel }, tr('cancel'))),
+        h('div', {
+          className: 'imu-progress',
+          role: 'progressbar',
+          'aria-labelledby': 'imu-upload-label',
+          'aria-valuemin': 0,
+          'aria-valuemax': 100,
+          'aria-valuenow': percent,
+        }, h('span', { style: { width: `${percent}%` } })),
+        h('div', { className: 'imu-muted imu-upload-foot' },
+          h('span', null, percent >= 100
+            ? tr('processing')
+            : `${percent}% · ${tr('uploadProgress', {
+              loaded: formatBytes(upload.loaded),
+              total: formatBytes(upload.total),
+            })}`),
+          h('span', null, tr('uploadKeeps'))));
+    }
+
+    function Slider({ id, label, hint, value, max, unit, disabled, onChange }) {
+      return h('div', { className: 'imu-field' },
+        h('div', { className: 'imu-field-head' },
+          h('label', { htmlFor: id }, label),
+          h('output', { htmlFor: id }, `${value}${unit}`)),
+        h('input', {
+          id,
+          className: 'imu-range',
+          type: 'range',
+          min: 0,
+          max,
+          step: 1,
+          value,
+          disabled,
+          style: { '--imu-fill': `${(value / max) * 100}%` },
+          'aria-valuetext': `${value}${unit}`,
+          'aria-describedby': `${id}-hint`,
+          onChange: (event) => onChange(event.target.value),
+        }),
+        h('p', { id: `${id}-hint`, className: 'imu-muted' }, hint));
     }
 
     function BackgroundPanel({ t, onBack }) {
       const tr = (key, params) => (typeof t === 'function' ? t(key, params) : key);
       const snap = useImmersiveStore();
-      const { status, state, saving, saveError } = snap;
-      const [upload, setUpload] = useState({ phase: 'idle' });
-      const [dragOver, setDragOver] = useState(false);
+      const { status, state, saving, saveError, upload } = snap;
+      const reduced = useReducedMotion();
+      const [replacing, setReplacing] = useState(false);
+      const [tab, setTab] = useState('file');
+      const [confirming, setConfirming] = useState(false);
+      const [dragging, setDragging] = useState(false);
       const [url, setUrl] = useState('');
       const [urlType, setUrlType] = useState('image');
       const [urlError, setUrlError] = useState(false);
-      const [previewFailed, setPreviewFailed] = useState(false);
-      const [previewAttempt, setPreviewAttempt] = useState(0);
+      const [failedId, setFailedId] = useState(null);
+      const [media, setMedia] = useState(null);
+      const [attempt, setAttempt] = useState(0);
+      const [notice, setNotice] = useState('');
       const inputRef = useRef(null);
       const dropRef = useRef(null);
-      const abortRef = useRef(null);
-      const mountedRef = useRef(true);
-      const urlPrefilledRef = useRef(false);
+      const urlRef = useRef(null);
+      const cancelRef = useRef(null);
+      const replaceRef = useRef(null);
+      const removeRef = useRef(null);
+      const cancelRemoveRef = useRef(null);
+      const focusRef = useRef(null);
+      const statusRef = useRef(null);
+      const tabRefs = { file: useRef(null), link: useRef(null) };
       const urlTypeTouchedRef = useRef(false);
 
       const source = state.source;
       const hasSource = source.kind !== 'none';
       const busy = upload.phase === 'uploading';
-      const key = sourceKey(source);
-      const percent = upload.phase === 'uploading' && upload.total > 0
-        ? clamp(Math.round((upload.loaded / upload.total) * 100), 0, 100)
-        : 0;
-      const saveText = saving
-        ? tr('saving')
-        : saveError !== null
-          ? errorMessage(saveError, 'saveError', tr)
-          : tr('saved');
+      const previewId = `${sourceKey(source)}:${attempt}`;
+      const previewFailed = hasSource && failedId === previewId;
+      const previewMedia = media !== null && media.id === previewId ? media : null;
+      const showPicker = !busy && (!hasSource || replacing);
+
+      // Focus targets may only exist after the next render.
+      useEffect(() => {
+        const target = focusRef.current;
+        if (target === null || target.current === null || target.current.disabled) return;
+        focusRef.current = null;
+        target.current.focus();
+      });
 
       useEffect(() => {
-        mountedRef.current = true;
-        return () => {
-          mountedRef.current = false;
-        };
-      }, []);
+        if (upload.phase !== 'done') return;
+        setReplacing(false);
+        setNotice(tr('updated'));
+        focusRef.current = replaceRef;
+        clearUpload();
+      }, [upload.phase]);
 
+      // A drag-and-drop replacement can be started while the picker is hidden.
+      // Reopen the file picker so an asynchronous upload failure is visible.
       useEffect(() => {
-        setPreviewFailed(false);
-      }, [key]);
-
-      useEffect(() => {
-        if (urlPrefilledRef.current || state.source.kind !== 'url') return;
-        urlPrefilledRef.current = true;
-        setUrl(state.source.url);
-        setUrlType(state.source.type);
-      }, [state.source]);
+        if (upload.phase !== 'error') return;
+        setTab('file');
+        if (hasSource) setReplacing(true);
+      }, [upload.phase, hasSource]);
 
       function startUpload(file) {
         if (busy || file === null || file === undefined) return;
-        const mediaType = MEDIA_MIME[String(file.type || '').toLowerCase()];
-        if (mediaType === undefined) {
-          setUpload({ phase: 'error', code: 'unsupported_media_type' });
-          return;
-        }
-        if (file.size > MAX_UPLOAD_BYTES) {
-          setUpload({ phase: 'error', code: 'upload_too_large' });
-          return;
-        }
-        if (file.size === 0) {
-          setUpload({ phase: 'error', code: 'empty_upload' });
-          return;
-        }
-        const controller = new AbortController();
-        abortRef.current = controller;
-        setUpload({ phase: 'uploading', name: file.name || tr('localFile'), loaded: 0, total: file.size });
+        setConfirming(false);
         setUrlError(false);
-        setPreviewFailed(false);
-        void startBackgroundUpload(file, {
-          signal: controller.signal,
-          onProgress: (progress) => {
-            if (!mountedRef.current) return;
-            setUpload((previous) => {
-              if (previous.phase !== 'uploading') return previous;
-              return {
-                ...previous,
-                loaded: progress.loaded,
-                total: progress.total || previous.total,
-              };
-            });
-          },
-        }).then(() => {
-          if (abortRef.current === controller) abortRef.current = null;
-          if (!mountedRef.current) return;
-          setUpload({ phase: 'idle' });
-          setUrlType(mediaType);
-          urlTypeTouchedRef.current = false;
-        }).catch((error) => {
-          if (abortRef.current === controller) abortRef.current = null;
-          reconcileAfterUploadUncertainty();
-          if (!mountedRef.current) return;
-          if (error !== null && error !== undefined && error.code === 'aborted') {
-            setUpload({ phase: 'idle' });
-            return;
-          }
-          setUpload({ phase: 'error', code: errorCode(error, 'upload_failed') });
-        });
+        setNotice('');
+        setTab('file');
+        if (beginUpload(file, tr('localFile'))) focusRef.current = cancelRef;
+        else if (hasSource) {
+          setReplacing(true);
+          setTab('file');
+        }
       }
 
-      function handleFile(event) {
-        const files = event.target.files;
-        const file = files !== null && files !== undefined ? files[0] : null;
-        event.target.value = '';
-        if (file !== null && file !== undefined) startUpload(file);
+      function openPicker() {
+        const isLink = source.kind === 'url';
+        setReplacing(true);
+        setConfirming(false);
+        setTab(isLink ? 'link' : 'file');
+        setUrl(isLink ? source.url : '');
+        if (isLink) setUrlType(source.type);
+        setUrlError(false);
+        urlTypeTouchedRef.current = false;
+        focusRef.current = isLink ? urlRef : dropRef;
       }
 
-      function handleDrop(event) {
+      function closePicker() {
+        setReplacing(false);
+        setUrlError(false);
+        clearUpload();
+        focusRef.current = replaceRef;
+      }
+
+      function selectTab(next, focus) {
+        setTab(next);
+        if (focus) focusRef.current = tabRefs[next];
+      }
+
+      function handleTabKey(event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
         event.preventDefault();
-        setDragOver(false);
-        if (busy) return;
-        const files = event.dataTransfer !== null && event.dataTransfer !== undefined
-          ? event.dataTransfer.files
-          : null;
-        const file = files !== null && files !== undefined ? files[0] : null;
-        if (file !== null && file !== undefined) startUpload(file);
+        const next = event.key === 'Home' ? 'file' : event.key === 'End' ? 'link' : tab === 'file' ? 'link' : 'file';
+        selectTab(next, true);
       }
 
       function handleUrlChange(event) {
@@ -1398,19 +1722,18 @@ window.__ModuleLoader__.load({
         const trimmed = url.trim();
         if (!isHttpUrl(trimmed)) {
           setUrlError(true);
+          focusRef.current = urlRef;
           return;
         }
         setUrlError(false);
-        setUpload({ phase: 'idle' });
+        clearUpload();
         queuePatch({
           source: { kind: 'url', type: urlType, url: trimmed },
           enabled: true,
         }, 0);
-      }
-
-      function toggleEnabled() {
-        if (!hasSource || busy) return;
-        queuePatch({ enabled: !state.enabled }, 0);
+        setReplacing(false);
+        setNotice(tr('updated'));
+        focusRef.current = replaceRef;
       }
 
       function setCoverage(area, checked) {
@@ -1420,19 +1743,26 @@ window.__ModuleLoader__.load({
         queuePatch({ coverage: { [area]: checked } }, 0);
       }
 
+      function askRemove() {
+        setReplacing(false);
+        setConfirming(true);
+        focusRef.current = cancelRemoveRef;
+      }
+
+      function cancelRemove() {
+        setConfirming(false);
+        focusRef.current = removeRef;
+      }
+
       function removeBackground() {
         if (busy) return;
         queuePatch({ source: { kind: 'none' }, enabled: false }, 0);
-        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-          window.requestAnimationFrame(() => {
-            if (dropRef.current !== null) dropRef.current.focus();
-          });
-        }
-      }
-
-      function retryPreview() {
-        setPreviewFailed(false);
-        setPreviewAttempt((value) => value + 1);
+        setConfirming(false);
+        setReplacing(false);
+        setTab('file');
+        setUrl('');
+        setNotice(tr('removed'));
+        focusRef.current = dropRef;
       }
 
       function updateAppearance(name, raw) {
@@ -1441,275 +1771,368 @@ window.__ModuleLoader__.load({
         queuePatch({ appearance: { [name]: value } }, 220);
       }
 
+      // The whole page is a drop target, so a file can be dropped on the preview.
+      const hasFiles = (event) => Array.from(event.dataTransfer?.types || []).includes('Files');
+      const dropHandlers = {
+        onDragOver: (event) => {
+          if (!hasFiles(event)) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = busy ? 'none' : 'copy';
+          if (!busy) setDragging(true);
+        },
+        onDragLeave: (event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false);
+        },
+        onDrop: (event) => {
+          if (!hasFiles(event)) return;
+          event.preventDefault();
+          setDragging(false);
+          startUpload(event.dataTransfer.files[0]);
+        },
+        onKeyDown: (event) => {
+          if (event.key !== 'Escape') return;
+          if (confirming) cancelRemove();
+          else if (replacing && hasSource) closePicker();
+        },
+      };
+
       if (status === 'error') {
-        return h('div', { className: 'imu-page' },
-          h('style', null, CSS),
-          h('div', { className: 'imu-content' },
-            h(PanelHeader, { tr, onBack }),
-            h('div', { className: 'imu-card imu-center-card', role: 'alert' },
-              h('div', { className: 'imu-center-title' }, tr('loadError')),
-              h('button', {
-                type: 'button',
-                className: 'imu-btn',
-                onClick: () => {
-                  void loadState(true);
-                },
-              }, tr('retry')))));
+        return h(PageShell, null,
+          h(PanelHeader, { tr, onBack }),
+          h('div', { className: 'imu-card imu-state', role: 'alert' },
+            h('h2', { className: 'imu-h2' }, tr('loadError')),
+            h('p', { className: 'imu-muted' }, tr('loadErrorHint')),
+            h('button', {
+              type: 'button',
+              className: 'imu-btn imu-btn--primary',
+              onClick: () => {
+                void loadState(true);
+              },
+            }, tr('retry'))));
       }
 
       if (status !== 'ready') {
-        return h('div', { className: 'imu-page' },
-          h('style', null, CSS),
-          h('div', { className: 'imu-content' },
-            h(PanelHeader, { tr, onBack }),
-            h('div', { className: 'imu-card imu-center-card', role: 'status' },
-              h('span', { className: 'imu-spinner', 'aria-hidden': true }),
-              h('div', null, tr('loading')))));
+        return h(PageShell, { 'aria-busy': true },
+          h(PanelHeader, { tr, onBack }),
+          h('span', { className: 'imu-sr', role: 'status' }, tr('loading')),
+          h('div', { className: 'imu-grid', 'aria-hidden': true },
+            h('div', { className: 'imu-main' },
+              h('div', { className: 'imu-skeleton', style: { aspectRatio: '16 / 10' } }),
+              h('div', { className: 'imu-skeleton', style: { height: 62 } })),
+            h('div', { className: 'imu-side' },
+              h('div', { className: 'imu-skeleton', style: { height: 150 } }),
+              h('div', { className: 'imu-skeleton', style: { height: 230 } }))));
       }
 
-      return h('div', { className: 'imu-page' },
-        h('style', null, CSS),
-        h('div', { className: 'imu-content' },
-          h(PanelHeader, { tr, onBack }),
-          saveError !== null
-            ? h('div', { className: 'imu-alert', role: 'alert' },
-              h('span', null, errorMessage(saveError, 'saveError', tr)),
-              h('button', { type: 'button', className: 'imu-link', onClick: retrySave }, tr('retry')))
-            : null,
-          h('div', { className: 'imu-grid' },
-            h('section', {
-              className: 'imu-card imu-preview-card',
-              'aria-label': tr('previewLabel'),
-            },
-            h('div', { className: 'imu-preview' },
-              hasSource
-                ? h(BackgroundArt, {
-                  key: `${key}:${previewAttempt}`,
-                  source,
-                  appearance: state.appearance,
-                  onError: () => setPreviewFailed(true),
-                })
-                : h('div', { className: 'imu-empty' },
-                  h(BackgroundIcon, { size: 30 }),
-                  h('div', { className: 'imu-empty-title' }, tr('previewEmptyTitle')),
-                  h('p', { className: 'imu-empty-body' }, tr('previewEmptyBody'))),
-              previewFailed && hasSource
-                ? h('div', { className: 'imu-preview-error', role: 'alert' },
-                  h('span', null, tr('mediaFailed')),
-                  h('button', {
-                    type: 'button',
-                    className: 'imu-link',
-                    onClick: retryPreview,
-                  }, tr('retry')))
-                : null,
-              hasSource
-                ? h('span', { className: 'imu-preview-badge' }, tr('previewLabel'))
-                : null),
-            h('div', { className: 'imu-meta' },
+      const saveState = saveError !== null ? 'error' : saving ? 'saving' : 'saved';
+      const badge = !hasSource || previewFailed
+        ? null
+        : previewMedia === null
+          ? tr('previewLoading')
+          : state.enabled ? tr('previewBadge') : tr('previewOff');
+
+      const stage = h(PreviewStage, {
+        key: 'stage',
+        tr,
+        state,
+        attempt,
+        badge,
+        dragging,
+        failed: previewFailed,
+        onReady: (size) => setMedia({ id: previewId, ...size }),
+        onError: () => setFailedId(previewId),
+        onRetry: () => {
+          setFailedId(null);
+          setAttempt((value) => value + 1);
+        },
+        onReplace: openPicker,
+      });
+
+      let sourceBar = null;
+      if (hasSource) {
+        const meta = [
+          source.type === 'video' ? tr('video') : tr('image'),
+          source.kind === 'url' ? tr('link') : tr('localFile'),
+          previewMedia !== null && previewMedia.width > 0 ? `${previewMedia.width} × ${previewMedia.height}` : null,
+        ].filter(Boolean).join(' · ');
+        sourceBar = h('section', { key: 'bar', className: 'imu-card imu-sourcebar' },
+          h('div', { className: 'imu-source-info' },
+            h('span', { className: 'imu-source-icon' },
+              source.type === 'video' ? h(VideoIcon) : h(BackgroundIcon, { size: 18 })),
+            h('div', { className: 'imu-source-copy' },
               h('div', {
-                className: 'imu-meta-info',
-                title: describeSource(source, tr),
-              }, h('span', null, `${tr('current')} · ${describeSource(source, tr)}`)),
-              h('div', { className: 'imu-meta-side' },
-                hasSource && !state.enabled
-                  ? h('span', { className: 'imu-pill' }, tr('disabled'))
-                  : null,
-                h('span', {
-                  className: saveError !== null ? 'imu-pill imu-pill--error' : 'imu-pill',
-                  role: 'status',
-                  'aria-live': 'polite',
-                }, saveText)))),
-            h('div', { className: 'imu-stack' },
-              h('section', { className: 'imu-card' },
-                h('h2', { className: 'imu-h2' }, tr('sourceTitle')),
-                h('div', {
-                  className: 'imu-switch-row',
-                  'data-disabled': !hasSource || busy ? 'true' : 'false',
-                },
-                h('span', { className: 'imu-switch-label' }, tr('enabled')),
-                h('button', {
-                  type: 'button',
-                  role: 'switch',
-                  className: 'imu-switch',
-                  'aria-checked': hasSource && state.enabled,
-                  'aria-label': tr('enabled'),
-                  disabled: !hasSource || busy,
-                  onClick: toggleEnabled,
-                })),
-                h('input', {
-                  ref: inputRef,
-                  className: 'imu-file-input',
-                  type: 'file',
-                  accept: MEDIA_ACCEPT,
-                  tabIndex: -1,
-                  'aria-hidden': true,
-                  onChange: handleFile,
-                }),
+                className: 'imu-source-name',
+                title: source.kind === 'url' ? source.url : source.label,
+              }, sourceName(source, tr)),
+              h('div', { className: 'imu-muted' }, meta))),
+          h('div', { className: 'imu-source-actions' },
+            h('button', {
+              ref: replaceRef,
+              type: 'button',
+              className: 'imu-btn',
+              disabled: busy,
+              'aria-expanded': replacing,
+              onClick: replacing ? closePicker : openPicker,
+            }, tr('replace')),
+            h('button', {
+              ref: removeRef,
+              type: 'button',
+              className: 'imu-btn imu-btn--ghost',
+              disabled: busy,
+              onClick: askRemove,
+            }, tr('remove')),
+            h('label', { className: 'imu-switch-label' },
+              h('span', null, tr('enabled')),
+              h('button', {
+                type: 'button',
+                role: 'switch',
+                className: 'imu-switch',
+                'aria-checked': state.enabled,
+                disabled: busy,
+                onClick: () => queuePatch({ enabled: !state.enabled }, 0),
+              }))),
+          confirming
+            ? h('div', { className: 'imu-confirm', role: 'group', 'aria-labelledby': 'imu-confirm-text' },
+              h('span', { id: 'imu-confirm-text' },
+                tr(source.kind === 'file' ? 'removeQuestion' : 'removeLinkQuestion')),
+              h('button', { ref: cancelRemoveRef, type: 'button', className: 'imu-btn', onClick: cancelRemove }, tr('cancel')),
+              h('button', {
+                type: 'button',
+                className: 'imu-btn imu-btn--danger',
+                onClick: removeBackground,
+              }, tr('confirmRemove')))
+            : null);
+      }
+
+      const tabButton = (name, label) => h('button', {
+        ref: tabRefs[name],
+        id: `imu-tab-${name}`,
+        type: 'button',
+        role: 'tab',
+        className: 'imu-tab',
+        'aria-selected': tab === name,
+        'aria-controls': 'imu-tabpanel',
+        tabIndex: tab === name ? 0 : -1,
+        onClick: () => selectTab(name, false),
+        onKeyDown: handleTabKey,
+      }, label);
+
+      const typeOption = (value) => h('label', null,
+        h('input', {
+          type: 'radio',
+          name: 'imu-url-type',
+          value,
+          checked: urlType === value,
+          onChange: () => {
+            urlTypeTouchedRef.current = true;
+            setUrlType(value);
+          },
+        }),
+        h('span', null, tr(value)));
+
+      const picker = showPicker
+        ? h('section', { key: 'picker', className: 'imu-card', 'aria-labelledby': 'imu-picker-title' },
+          h('div', { className: 'imu-card-head' },
+            h('div', null,
+              h('h2', { id: 'imu-picker-title', className: 'imu-h2' },
+                tr(hasSource ? 'replaceTitle' : 'chooseTitle')),
+              hasSource ? h('p', { className: 'imu-muted' }, tr('replaceHint')) : null),
+            hasSource
+              ? h('button', { type: 'button', className: 'imu-btn imu-btn--ghost', onClick: closePicker }, tr('close'))
+              : null),
+          h('div', { className: 'imu-tabs', role: 'tablist', 'aria-label': tr('sourceTabs') },
+            tabButton('file', tr('tabFile')),
+            tabButton('link', tr('tabLink'))),
+          h('div', { id: 'imu-tabpanel', role: 'tabpanel', 'aria-labelledby': `imu-tab-${tab}` },
+            tab === 'file'
+              ? h(React.Fragment, null,
                 h('button', {
                   ref: dropRef,
                   type: 'button',
                   className: 'imu-drop',
-                  disabled: busy,
-                  'data-drag': dragOver ? 'true' : 'false',
+                  'data-drag': dragging ? 'true' : 'false',
+                  'aria-describedby': 'imu-file-privacy',
                   onClick: () => {
-                    if (!busy && inputRef.current !== null) inputRef.current.click();
+                    if (inputRef.current !== null) inputRef.current.click();
                   },
-                  onDragOver: (event) => {
-                    event.preventDefault();
-                    if (!busy) setDragOver(true);
-                  },
-                  onDragLeave: (event) => {
-                    event.preventDefault();
-                    setDragOver(false);
-                  },
-                  onDrop: handleDrop,
                 },
-                h(UploadGlyph),
-                h('span', { className: 'imu-drop-title' }, tr('dropTitle')),
-                h('span', { className: 'imu-drop-hint' }, tr('dropHint')),
+                h('span', { className: 'imu-drop-glyph' }, h(UploadIcon)),
+                h('span', { className: 'imu-drop-title' }, tr(dragging ? 'dropActive' : 'dropTitle')),
+                h('span', { className: 'imu-muted' }, tr('dropHint')),
                 h('span', { className: 'imu-drop-formats' }, tr('dropFormats'))),
-                busy
-                  ? h('div', { className: 'imu-upload' },
-                    h('div', { className: 'imu-upload-head' },
-                      h('span', {
-                        id: 'imu-upload-label',
-                        className: 'imu-upload-name',
-                        title: upload.name,
-                      }, tr('uploading', { name: upload.name })),
-                      h('button', {
-                        type: 'button',
-                        className: 'imu-link',
-                        onClick: () => {
-                          if (abortRef.current !== null) abortRef.current.abort();
-                          reconcileAfterUploadUncertainty();
-                        },
-                      }, tr('cancel'))),
-                    h('div', {
-                      className: 'imu-progress',
-                      role: 'progressbar',
-                      'aria-labelledby': 'imu-upload-label',
-                      'aria-valuemin': 0,
-                      'aria-valuemax': 100,
-                      'aria-valuenow': percent,
-                    }, h('span', { style: { width: `${percent}%` } })),
-                    h('div', { className: 'imu-upload-pct' }, `${percent}%`))
-                  : upload.phase === 'error'
-                    ? h('p', { className: 'imu-note imu-note--error', role: 'alert' },
-                      errorMessage(upload.code, 'uploadFailed', tr))
-                    : null,
-                h('div', { className: 'imu-or', role: 'separator' }, tr('or')),
-                h('form', { className: 'imu-url-form', onSubmit: applyLink },
-                  h('input', {
-                    className: 'imu-input',
-                    type: 'text',
-                    inputMode: 'url',
-                    spellCheck: false,
-                    autoComplete: 'off',
-                    value: url,
-                    disabled: busy,
-                    placeholder: tr('urlPlaceholder'),
-                    'aria-label': tr('urlPlaceholder'),
-                    'aria-invalid': urlError ? 'true' : undefined,
-                    'aria-describedby': urlError ? 'imu-url-error' : undefined,
-                    onChange: handleUrlChange,
-                  }),
-                  h('select', {
-                    className: 'imu-select',
-                    value: urlType,
-                    disabled: busy,
-                    'aria-label': tr('urlTypeLabel'),
-                    onChange: (event) => {
-                      urlTypeTouchedRef.current = true;
-                      setUrlType(event.target.value);
-                    },
-                  },
-                  h('option', { value: 'image' }, tr('urlTypeImage')),
-                  h('option', { value: 'video' }, tr('urlTypeVideo'))),
+                upload.phase === 'error'
+                  ? h('p', { className: 'imu-error-text', role: 'alert' },
+                    errorMessage(upload.code, 'uploadFailed', tr))
+                  : null,
+                h('p', { id: 'imu-file-privacy', className: 'imu-muted' }, tr('privacyFile')))
+              : h('form', { onSubmit: applyLink, noValidate: true },
+                h('label', { className: 'imu-field-label', htmlFor: 'imu-url' }, tr('urlLabel')),
+                h('input', {
+                  id: 'imu-url',
+                  ref: urlRef,
+                  className: 'imu-input',
+                  type: 'text',
+                  inputMode: 'url',
+                  spellCheck: false,
+                  autoComplete: 'off',
+                  value: url,
+                  placeholder: tr('urlPlaceholder'),
+                  'aria-invalid': urlError ? 'true' : undefined,
+                  'aria-describedby': urlError ? 'imu-url-error' : 'imu-link-privacy',
+                  onChange: handleUrlChange,
+                }),
+                urlError
+                  ? h('p', { id: 'imu-url-error', className: 'imu-error-text', role: 'alert' }, tr('invalidUrl'))
+                  : null,
+                h('div', { className: 'imu-link-row' },
+                  h('fieldset', { className: 'imu-seg' },
+                    h('legend', { className: 'imu-sr' }, tr('urlTypeLabel')),
+                    typeOption('image'),
+                    typeOption('video')),
                   h('button', {
                     type: 'submit',
-                    className: 'imu-btn',
-                    disabled: busy || url.trim() === '',
+                    className: 'imu-btn imu-btn--primary',
+                    disabled: url.trim() === '',
                   }, tr('applyLink'))),
-                urlError
-                  ? h('p', {
-                    id: 'imu-url-error',
-                    className: 'imu-note imu-note--error',
-                    role: 'alert',
-                  }, tr('invalidUrl'))
-                  : null,
-                hasSource
-                  ? h('div', { className: 'imu-remove-row' },
-                    h('button', {
-                      type: 'button',
-                      className: 'imu-btn imu-btn--danger',
-                      disabled: busy,
-                      onClick: removeBackground,
-                    }, tr('remove')))
-                  : null),
-              h('section', { className: 'imu-card' },
-                h('h2', { className: 'imu-h2' }, tr('coverageTitle')),
-                h('p', { className: 'imu-coverage-hint' }, tr('coverageHint')),
-                h('label', { className: 'imu-check-row' },
-                  h('input', {
-                    type: 'checkbox',
-                    checked: state.coverage.conversation,
-                    disabled: busy || (
-                      state.coverage.conversation
-                      && !state.coverage.leftSidebar
-                    ),
-                    onChange: (event) => setCoverage('conversation', event.target.checked),
-                  }),
-                  h('span', { className: 'imu-check-copy' },
-                    h('span', { className: 'imu-check-title' }, tr('coverageConversation')),
-                    h('span', { className: 'imu-check-hint' }, tr('coverageConversationHint')))),
-                h('label', { className: 'imu-check-row' },
-                  h('input', {
-                    type: 'checkbox',
-                    checked: state.coverage.leftSidebar,
-                    disabled: busy || (
-                      state.coverage.leftSidebar && !state.coverage.conversation
-                    ),
-                    onChange: (event) => setCoverage('leftSidebar', event.target.checked),
-                  }),
-                  h('span', { className: 'imu-check-copy' },
-                    h('span', { className: 'imu-check-title' }, tr('coverageSidebar')),
-                    h('span', { className: 'imu-check-hint' }, tr('coverageSidebarHint'))))),
-              h('section', { className: 'imu-card' },
-                h('h2', { className: 'imu-h2' }, tr('lookTitle')),
-                h('div', { className: 'imu-field' },
-                  h('div', { className: 'imu-field-head' },
-                    h('label', { className: 'imu-field-label', htmlFor: 'imu-scrim' }, tr('scrimLabel')),
-                    h('span', { className: 'imu-field-value' }, `${state.appearance.scrim}%`)),
-                  h('input', {
-                    id: 'imu-scrim',
-                    type: 'range',
-                    min: 0,
-                    max: 90,
-                    step: 1,
-                    value: state.appearance.scrim,
-                    disabled: busy,
-                    'aria-describedby': 'imu-scrim-hint',
-                    onChange: (event) => updateAppearance('scrim', event.target.value),
-                  }),
-                  h('p', { id: 'imu-scrim-hint', className: 'imu-field-hint' }, tr('scrimHint'))),
-                h('div', { className: 'imu-field' },
-                  h('div', { className: 'imu-field-head' },
-                    h('label', { className: 'imu-field-label', htmlFor: 'imu-blur' }, tr('blurLabel')),
-                    h('span', { className: 'imu-field-value' }, `${state.appearance.blur}px`)),
-                  h('input', {
-                    id: 'imu-blur',
-                    type: 'range',
-                    min: 0,
-                    max: 24,
-                    step: 1,
-                    value: state.appearance.blur,
-                    disabled: busy,
-                    'aria-describedby': 'imu-blur-hint',
-                    onChange: (event) => updateAppearance('blur', event.target.value),
-                  }),
-                  h('p', { id: 'imu-blur-hint', className: 'imu-field-hint' }, tr('blurHint'))),
-                h('p', { className: 'imu-note' }, tr('videoHint'))))),
-          h('p', { className: 'imu-footnote' }, tr('privacy'))));
+                h('p', { id: 'imu-link-privacy', className: 'imu-muted' }, tr('privacyLink')))))
+        : null;
+
+      const progress = busy
+        ? h(UploadProgress, {
+          key: 'upload',
+          tr,
+          upload,
+          cancelRef,
+          onCancel: () => {
+            focusRef.current = hasSource && !replacing ? replaceRef : dropRef;
+            cancelUpload();
+          },
+        })
+        : null;
+
+      let mediaNote = null;
+      if (hasSource && source.type === 'video') mediaNote = tr(reduced ? 'videoReduced' : 'videoHint');
+      else if (hasSource && reduced) mediaNote = tr('gifHint');
+
+      const coverageTile = (area, titleKey, hintKey) => {
+        const other = area === 'conversation' ? 'leftSidebar' : 'conversation';
+        const checked = state.coverage[area];
+        const locked = checked && !state.coverage[other];
+        return h('label', {
+          className: 'imu-tile',
+          'data-checked': checked ? '' : undefined,
+          'data-locked': locked ? '' : undefined,
+          'data-busy': busy ? '' : undefined,
+        },
+        h(CoverageArt, { area }),
+        // aria-disabled keeps the locked box focusable, so the reason is announced.
+        h('input', {
+          type: 'checkbox',
+          checked,
+          disabled: busy,
+          'aria-disabled': locked ? true : undefined,
+          'aria-describedby': 'imu-coverage-hint',
+          onChange: (event) => setCoverage(area, event.target.checked),
+        }),
+        h('span', { className: 'imu-tile-title' }, tr(titleKey)),
+        h('span', { className: 'imu-muted' }, tr(hintKey)));
+      };
+
+      const preset = (labelKey, scrim, blur) => h('button', {
+        type: 'button',
+        className: 'imu-preset',
+        disabled: busy,
+        'aria-pressed': state.appearance.scrim === scrim && state.appearance.blur === blur,
+        onClick: () => queuePatch({ appearance: { scrim, blur } }, 0),
+      }, tr(labelKey));
+
+      const onlyOne = state.coverage.conversation !== state.coverage.leftSidebar;
+
+      return h(PageShell, dropHandlers,
+        h(PanelHeader, {
+          tr,
+          onBack,
+          status: h('span', { ref: statusRef, tabIndex: -1, className: 'imu-status', 'data-state': saveState, role: 'status' },
+            tr(saveState === 'error' ? 'unsaved' : saveState)),
+        }),
+        h('span', { className: 'imu-sr', 'aria-live': 'polite' }, notice),
+        saveError !== null
+          ? h('div', { className: 'imu-alert', role: 'alert' },
+            h('span', null, errorMessage(saveError, 'saveError', tr)),
+            h('div', { className: 'imu-alert-actions' },
+              h('button', {
+                type: 'button',
+                className: 'imu-btn',
+                onClick: () => {
+                  revertSave();
+                  focusRef.current = statusRef;
+                },
+              }, tr('revert')),
+              h('button', {
+                type: 'button',
+                className: 'imu-btn',
+                onClick: () => {
+                  retrySave();
+                  focusRef.current = statusRef;
+                },
+              }, tr('retry'))))
+          : null,
+        h('input', {
+          ref: inputRef,
+          className: 'imu-file-input',
+          type: 'file',
+          accept: MEDIA_ACCEPT,
+          tabIndex: -1,
+          'aria-hidden': true,
+          onChange: (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            startUpload(file);
+          },
+        }),
+        h('div', { className: 'imu-grid' },
+          h('div', { className: 'imu-main' },
+            // Without a background, choosing one leads; otherwise the result does.
+            hasSource
+              ? [stage, progress, sourceBar, picker]
+              : [progress, picker, stage, h('p', { key: 'caption', className: 'imu-muted imu-caption' }, tr('previewCaption'))],
+            mediaNote !== null ? h('p', { className: 'imu-muted imu-note' }, mediaNote) : null),
+          h('div', { className: 'imu-side' },
+            h('section', { className: 'imu-card', 'aria-labelledby': 'imu-coverage-title' },
+              h('div', { className: 'imu-card-head' },
+                h('h2', { id: 'imu-coverage-title', className: 'imu-h2' }, tr('coverageTitle'))),
+              h('div', { className: 'imu-tiles' },
+                coverageTile('leftSidebar', 'coverageSidebar', 'coverageSidebarHint'),
+                coverageTile('conversation', 'coverageConversation', 'coverageConversationHint')),
+              h('p', { id: 'imu-coverage-hint', className: 'imu-muted' },
+                tr(onlyOne ? 'coverageLocked' : 'coverageHint'))),
+            h('section', { className: 'imu-card', 'aria-labelledby': 'imu-look-title' },
+              h('div', { className: 'imu-card-head' },
+                h('h2', { id: 'imu-look-title', className: 'imu-h2' }, tr('lookTitle'))),
+              h('div', { className: 'imu-presets', role: 'group', 'aria-label': tr('presets') },
+                preset('presetClear', 0, 0),
+                preset('presetBalanced', 30, 4),
+                preset('presetSoft', 60, 14)),
+              h(Slider, {
+                id: 'imu-scrim',
+                label: tr('scrimLabel'),
+                hint: tr('scrimHint'),
+                value: state.appearance.scrim,
+                max: 90,
+                unit: '%',
+                disabled: busy,
+                onChange: (value) => updateAppearance('scrim', value),
+              }),
+              h(Slider, {
+                id: 'imu-blur',
+                label: tr('blurLabel'),
+                hint: tr('blurHint'),
+                value: state.appearance.blur,
+                max: 24,
+                unit: ' px',
+                disabled: busy,
+                onChange: (value) => updateAppearance('blur', value),
+              })))));
     }
   },
 });
